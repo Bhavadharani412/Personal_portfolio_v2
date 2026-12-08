@@ -108,7 +108,7 @@ It must not expose secrets, credentials, internal stack traces, or sensitive con
 
 ### `GET /api/public-stats`
 
-Returns 30-day aggregate chatbot metrics (`window_days: 30`, `answered`, `avg_latency_ms`, `build`) cached for 5 minutes (`Cache-Control: public, max-age=300`) to power the `/engineering` live proof banner.
+Returns 30-day aggregate chatbot metrics (`window_days: 30`, `answered`, `avg_latency_ms`, `build`) cached for 5 minutes (`Cache-Control: public, max-age=300`).
 
 ## 4. Database Model
 

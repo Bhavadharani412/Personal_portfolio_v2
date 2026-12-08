@@ -1,22 +1,23 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Sparkles, Menu, X, ArrowUpRight } from "lucide-react";
+import { DoodleCube } from "./Doodles";
 
 interface NavbarProps {
   onOpenChat: () => void;
 }
 
-type NavTab = "HOME" | "ABOUT" | "JOURNEY" | "WORKS" | "BLOGS" | "OPEN SOURCE" | "SKILLS" | "CONTACT";
+type NavTab = "About" | "Journey" | "Projects" | "Blogs" | "Open Source" | "Skills" | "Contact";
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenChat }) => {
-  const [activeTab, setActiveTab] = useState<NavTab>("HOME");
+  const [activeTab, setActiveTab] = useState<NavTab | "Home">("Home");
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       const scrollY = window.scrollY;
-      setIsScrolled(scrollY > 36);
+      setIsScrolled(scrollY > 24);
 
       const aboutEl = document.getElementById("about");
       const journeyEl = document.getElementById("journey");
@@ -29,30 +30,22 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenChat }) => {
       const threshold = window.innerHeight * 0.36;
       const getTop = (el: HTMLElement | null) => (el ? el.getBoundingClientRect().top : Infinity);
 
-      const aboutTop = getTop(aboutEl);
-      const journeyTop = getTop(journeyEl);
-      const projectsTop = getTop(projectsEl);
-      const blogsTop = getTop(blogsEl);
-      const openSourceTop = getTop(openSourceEl);
-      const skillsTop = getTop(skillsEl);
-      const contactTop = getTop(contactEl);
-
-      if (contactTop <= threshold || window.innerHeight + window.scrollY >= document.body.offsetHeight - 80) {
-        setActiveTab("CONTACT");
-      } else if (skillsTop <= threshold) {
-        setActiveTab("SKILLS");
-      } else if (openSourceTop <= threshold) {
-        setActiveTab("OPEN SOURCE");
-      } else if (blogsTop <= threshold) {
-        setActiveTab("BLOGS");
-      } else if (projectsTop <= threshold) {
-        setActiveTab("WORKS");
-      } else if (journeyTop <= threshold) {
-        setActiveTab("JOURNEY");
-      } else if (aboutTop <= threshold) {
-        setActiveTab("ABOUT");
+      if (getTop(contactEl) <= threshold || window.innerHeight + window.scrollY >= document.body.offsetHeight - 80) {
+        setActiveTab("Contact");
+      } else if (getTop(skillsEl) <= threshold) {
+        setActiveTab("Skills");
+      } else if (getTop(openSourceEl) <= threshold) {
+        setActiveTab("Open Source");
+      } else if (getTop(blogsEl) <= threshold) {
+        setActiveTab("Blogs");
+      } else if (getTop(projectsEl) <= threshold) {
+        setActiveTab("Projects");
+      } else if (getTop(journeyEl) <= threshold) {
+        setActiveTab("Journey");
+      } else if (getTop(aboutEl) <= threshold) {
+        setActiveTab("About");
       } else {
-        setActiveTab("HOME");
+        setActiveTab("Home");
       }
     };
 
@@ -72,145 +65,120 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenChat }) => {
   };
 
   const navItems: { label: NavTab; targetId: string }[] = [
-    { label: "HOME", targetId: "home" },
-    { label: "ABOUT", targetId: "about" },
-    { label: "JOURNEY", targetId: "journey" },
-    { label: "WORKS", targetId: "projects" },
-    { label: "BLOGS", targetId: "blogs" },
-    { label: "OPEN SOURCE", targetId: "open-source" },
-    { label: "SKILLS", targetId: "skills" },
-    { label: "CONTACT", targetId: "contact" },
+    { label: "About", targetId: "about" },
+    { label: "Journey", targetId: "journey" },
+    { label: "Projects", targetId: "projects" },
+    { label: "Blogs", targetId: "blogs" },
+    { label: "Open Source", targetId: "open-source" },
+    { label: "Skills", targetId: "skills" },
+    { label: "Contact", targetId: "contact" },
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 flex justify-center px-3 sm:px-6 py-3 sm:py-4 transition-all duration-300 pointer-events-none">
-      <nav
-        id="desktop-navbar"
-        aria-label="Main Navigation"
-        className={`pointer-events-auto flex items-center justify-between gap-1 sm:gap-2 px-3 sm:px-4 py-2 rounded-full border transition-all duration-300 max-w-6xl w-full lg:w-auto ${
-          isScrolled
-            ? "bg-[#FFFDF8]/92 backdrop-blur-md border-[#E4DFD3] shadow-[0_10px_32px_rgba(31,33,31,0.07)]"
-            : "bg-[#FFFDF8]/80 backdrop-blur-sm border-[#E4DFD3]/90 shadow-[0_4px_20px_rgba(31,33,31,0.03)]"
+    <header
+      className={`sticky top-0 z-50 transition-all duration-200 ${isScrolled
+          ? "bg-[#FFF6D9]/95 backdrop-blur-md border-b-2 border-[#084463] shadow-[0_4px_0_rgba(8,68,99,0.08)]"
+          : "bg-[#FFF6D9]/85 backdrop-blur-xs"
         }`}
-      >
-        {/* Brand identity */}
-        <button
-          id="nav-brand-button"
-          onClick={() => scrollTo("home")}
-          className="mr-1 sm:mr-3 flex items-center gap-2 px-2 py-1 text-left group cursor-pointer"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <nav
+          id="desktop-navbar"
+          aria-label="Main Navigation"
+          className={`flex items-center justify-between py-3.5 ${!isScrolled ? "border-b-2 border-[#084463]/85" : ""
+            }`}
         >
-          <span className="w-7 h-7 rounded-full bg-[#EFB323] text-[#1F211F] font-bold text-[11px] grid place-items-center shadow-[inset_0_-2px_0_rgba(31,33,31,0.15)] group-hover:bg-[#FFD66B] transition-colors">
-            BK
-          </span>
-          <span
-            className="text-[14px] sm:text-[15px] font-bold tracking-tight text-[#1F211F]"
-            style={{ fontFamily: "'Outfit', sans-serif" }}
-          >
-            bhavadharani<span className="text-[#EFB323]">.</span>
-          </span>
-        </button>
-
-        {/* Desktop Nav Items */}
-        <div className="hidden lg:flex items-center gap-0.5">
-          {navItems.map((item) => {
-            const isActive = activeTab === item.label;
-            return (
-              <button
-                key={item.label}
-                id={`nav-item-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
-                onClick={() => scrollTo(item.targetId)}
-                className={`relative px-3 py-1.5 text-[12px] font-semibold tracking-wide transition-colors whitespace-nowrap rounded-full cursor-pointer ${
-                  isActive ? "text-[#1F211F]" : "text-[#5C5F5B] hover:text-[#1F211F]"
-                }`}
-              >
-                {isActive && (
-                  <motion.div
-                    layoutId="activeNavPill"
-                    className="absolute inset-0 bg-[#FFD66B]/65 rounded-full border border-[#EFB323]/80"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                  />
-                )}
-                <span className="relative z-10">{item.label}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Right Actions: Bhava 2.0 Chatbot + Connect */}
-        <div className="flex items-center gap-1.5 sm:gap-2 ml-1 sm:ml-2">
+          {/* Left: Isometric Cube + "my little dev world" */}
           <button
-            id="nav-chatbot-trigger"
-            onClick={onOpenChat}
-            className="relative flex items-center gap-1.5 px-3 py-1.5 text-[12px] font-semibold rounded-full bg-[#174F91]/10 hover:bg-[#174F91] text-[#174F91] hover:text-[#FFFDF8] border border-[#174F91]/25 transition-all cursor-pointer group"
+            id="nav-brand-button"
+            onClick={() => scrollTo("home")}
+            className="flex items-center gap-2.5 text-left group cursor-pointer"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#EFB323] group-hover:text-[#FFD66B] transition-colors" />
-            <span>Bhava 2.0</span>
+            <DoodleCube className="w-9 h-9 transition-transform duration-200 group-hover:-rotate-6" />
+            <div className="leading-tight">
+              <span className="block font-heading font-extrabold text-[15px] sm:text-base tracking-tight text-[#084463]">
+                my little dev world
+              </span>
+              <span className="hidden sm:block font-mono-code text-[10px] text-[#084463]/70">
+                @bhavadharani/portfolio
+              </span>
+            </div>
           </button>
 
-          <button
-            onClick={() => scrollTo("contact")}
-            className="hidden sm:inline-flex items-center gap-1 px-3.5 py-1.5 text-[12px] font-semibold rounded-full bg-[#1F211F] hover:bg-[#EFB323] text-[#FFFDF8] hover:text-[#1F211F] transition-all cursor-pointer"
-          >
-            <span>Let's connect</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </button>
+          {/* Center/Right Desktop Navigation */}
+          <div className="hidden lg:flex items-center gap-1">
+            {navItems.map((item) => {
+              const isActive = activeTab === item.label;
+              return (
+                <button
+                  key={item.label}
+                  id={`nav-item-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
+                  onClick={() => scrollTo(item.targetId)}
+                  className={`relative px-3 py-1.5 text-[13px] font-heading font-bold transition-colors cursor-pointer rounded-xl ${isActive
+                      ? "text-[#084463]"
+                      : "text-[#084463]/75 hover:text-[#084463] hover:bg-[#FFC64F]/30"
+                    }`}
+                >
+                  <span className="relative z-10">{item.label}</span>
+                  {isActive && (
+                    <motion.span
+                      layoutId="sketchNavUnderline"
+                      className="absolute left-2.5 right-2.5 bottom-0.5 h-[3px] rounded-full bg-[#FFC64F] border-b border-[#084463]"
+                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
 
-          {/* Mobile menu toggle */}
-          <button
-            id="nav-mobile-menu-toggle"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 text-[#1F211F] hover:bg-[#FFD66B]/30 rounded-full transition-colors cursor-pointer"
-            aria-label="Toggle Navigation Menu"
-          >
-            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-          </button>
-        </div>
-      </nav>
+          {/* Right Actions: Bhava 2.0 Sticker Pill & Mobile Menu */}
+          <div className="flex items-center gap-2">
+            <button
+              id="nav-chatbot-trigger"
+              onClick={onOpenChat}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-heading font-extrabold rounded-full bg-[#FFFCF0] hover:bg-[#FFC64F] text-[#084463] border-2 border-[#084463] shadow-[2px_3px_0_#084463] hover:translate-x-[-1px] hover:translate-y-[-1px] transition-all cursor-pointer"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-[#2CBAC9]" />
+              <span>Bhava 2.0</span>
+            </button>
 
-      {/* Mobile Drawer */}
+            <button
+              id="nav-mobile-menu-toggle"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="lg:hidden p-2 rounded-xl bg-[#FFFCF0] border-2 border-[#084463] text-[#084463] shadow-[2px_2px_0_#084463] cursor-pointer"
+              aria-label="Toggle Navigation Menu"
+            >
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      {/* Mobile Sketchbook Menu */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            className="pointer-events-auto lg:hidden fixed top-16 left-3 right-3 bg-[#FFFDF8] border border-[#E4DFD3] rounded-3xl shadow-[0_20px_50px_rgba(31,33,31,0.12)] p-4 flex flex-col gap-1.5 z-50"
+            exit={{ opacity: 0, y: -8 }}
+            className="lg:hidden mx-4 my-3 p-4 sketch-card flex flex-col gap-2"
           >
-            <div className="grid grid-cols-2 gap-1.5">
+            <div className="grid grid-cols-2 gap-2">
               {navItems.map((item) => (
                 <button
                   key={item.label}
                   id={`mobile-nav-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
                   onClick={() => scrollTo(item.targetId)}
-                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-colors cursor-pointer ${
-                    activeTab === item.label
-                      ? "bg-[#FFD66B]/60 text-[#1F211F] border border-[#EFB323]"
-                      : "text-[#5C5F5B] hover:bg-[#F8F5ED] hover:text-[#1F211F] border border-transparent"
-                  }`}
+                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-heading font-bold border-2 transition-colors cursor-pointer ${activeTab === item.label
+                      ? "bg-[#FFC64F] text-[#084463] border-[#084463]"
+                      : "bg-[#FFF6D9]/70 text-[#084463] border-[#084463]/25 hover:border-[#084463]"
+                    }`}
                 >
                   <span>{item.label}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </button>
               ))}
-            </div>
-            <div className="pt-3 mt-1 border-t border-[#E4DFD3] flex justify-between items-center gap-2">
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenChat();
-                }}
-                className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-semibold bg-[#174F91] text-[#FFFDF8]"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-[#FFD66B]" />
-                <span>Chat with Bhava 2.0</span>
-              </button>
-              <button
-                onClick={() => scrollTo("contact")}
-                className="flex-1 flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl text-xs font-semibold bg-[#EFB323] text-[#1F211F]"
-              >
-                <span>Get in Touch</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </button>
             </div>
           </motion.div>
         )}

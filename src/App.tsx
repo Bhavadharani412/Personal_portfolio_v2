@@ -10,33 +10,18 @@ import { Skills } from "./components/Skills";
 import { Contact } from "./components/Contact";
 import { Chatbot } from "./components/Chatbot";
 import { Footer } from "./components/Footer";
-import { EngineeringPage } from "./components/EngineeringPage";
 import { trackEvent, getAttributionData } from "./utils/analytics";
 
 export default function App() {
   const [isChatOpen, setIsChatOpen] = useState(false);
-  const [currentPath, setCurrentPath] = useState<string>(() =>
-    typeof window !== "undefined" ? window.location.pathname : "/"
-  );
 
   useEffect(() => {
     const attribution = getAttributionData();
-    trackEvent("page_view", { view: currentPath === "/engineering" ? "engineering" : "portfolio", source: attribution.source });
-
-    const onPopState = () => {
-      setCurrentPath(window.location.pathname);
-    };
-    window.addEventListener("popstate", onPopState);
-    return () => window.removeEventListener("popstate", onPopState);
+    trackEvent("page_view", {
+      view: "portfolio",
+      source: attribution.source,
+    });
   }, []);
-
-  const navigateTo = (path: string) => {
-    if (typeof window !== "undefined" && window.location.pathname !== path) {
-      window.history.pushState({}, "", path);
-    }
-    setCurrentPath(path);
-    trackEvent("page_view", { view: path === "/engineering" ? "engineering" : "portfolio" });
-  };
 
   const handleOpenChat = () => {
     setIsChatOpen(true);
@@ -53,50 +38,40 @@ export default function App() {
     }
   };
 
-  if (currentPath === "/engineering") {
-    return (
-      <div className="min-h-screen bg-[#F8F5ED] text-[#1F211F] selection:bg-[#EFB323]/35 selection:text-[#1F211F]">
-        <EngineeringPage onBack={() => navigateTo("/")} />
-        <Footer onNavigateEngineering={() => navigateTo("/engineering")} />
-        <Chatbot isOpen={isChatOpen} onToggle={handleToggleChat} />
-      </div>
-    );
-  }
-
   return (
-    <div className="min-h-screen bg-[#F8F5ED] text-[#1F211F] selection:bg-[#EFB323]/35 selection:text-[#1F211F]">
-      {/* Scroll-Aware Desktop & Mobile Navbar */}
+    <div className="min-h-screen bg-[#FFF6D9] text-[#084463] selection:bg-[#FFC64F]/55 selection:text-[#084463]">
+      {/* Sketchbook Sticky Navbar */}
       <Navbar onOpenChat={handleOpenChat} />
 
-      {/* Single-Page Portfolio Experience */}
+      {/* @bhavadharani/portfolio — Distinct Illustrated Sketchbook Chapters */}
       <main>
-        {/* Home — Hero */}
+        {/* Home — Hero + Package Overview + "A Little Look Inside" */}
         <Hero onOpenChat={handleOpenChat} onExploreWork={handleExploreWork} />
 
-        {/* About */}
+        {/* About — Spiral-Bound README.md Sheet */}
         <AboutMe />
 
-        {/* Journey — Horizontal Interactive Timeline */}
+        {/* Journey — Hand-Drawn Release History Timeline */}
         <Journey />
 
-        {/* Works — 3 Featured + View All Works inline */}
+        {/* Projects — Colorful Package Boxes with Sticker Labels */}
         <Projects />
 
-        {/* Blogs — 3 Featured + Read All Blogs inline */}
+        {/* Blogs — Spiral-Bound Field Notes & Writing */}
         <Blogs />
 
-        {/* Open Source Contributions */}
+        {/* Open Source — Pinned Contribution Board */}
         <OpenSource />
 
-        {/* Skills */}
+        {/* Skills — Illustrated Toolkit & package.json Dependencies */}
         <Skills />
 
-        {/* Contact & Quick Links */}
+        {/* Contact — Stamped Postcard Invitation & Try Bhava 2.0 */}
         <Contact onOpenChat={handleOpenChat} />
       </main>
 
-      {/* Footer */}
-      <Footer onNavigateEngineering={() => navigateTo("/engineering")} />
+      {/* Footer — "Thanks for stopping by! ♡" */}
+      <Footer />
 
       {/* Floating Personal Chatbot — Bhava 2.0 */}
       <Chatbot isOpen={isChatOpen} onToggle={handleToggleChat} />

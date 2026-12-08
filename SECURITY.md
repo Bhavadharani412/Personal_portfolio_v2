@@ -2,7 +2,7 @@
 
 ## Scope
 
-This security policy covers the Personal Portfolio v2 web application (`bhavadharani.me`), its `/engineering` trust layer, and its Cloudflare Worker edge API (`worker/`).
+This security policy covers the Personal Portfolio v2 web application (`bhavadharani.me`) and its Cloudflare Worker edge API (`worker/`).
 
 ## Security Controls in Place
 
