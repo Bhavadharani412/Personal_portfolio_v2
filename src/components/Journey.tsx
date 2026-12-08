@@ -1,174 +1,248 @@
-import React, { useRef, useState } from "react";
-import { motion } from "motion/react";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { GitCommitHorizontal, Sparkles, ChevronLeft, ChevronRight } from "lucide-react";
 import { JOURNEY_DATA } from "../data/portfolioData";
+import { DoodleStar, SquiggleUnderline } from "./Doodles";
+
+const RELEASE_VERSIONS = [
+  "v0.1.0",
+  "v0.5.0",
+  "v1.0.0",
+  "v1.4.0",
+  "v1.6.0",
+  "v1.8.0",
+  "v1.9.0",
+  "v2.0.0",
+];
+
+const SHORT_LABELS = [
+  "SEP 2023",
+  "Infosys Pragati",
+  "DEVS NEC",
+  "Synergy Marine",
+  "Open Source",
+  "Aspire Leaders",
+  "McKinsey Forward",
+  "NOW",
+];
 
 export const Journey: React.FC = () => {
-  const scrollRef = useRef<HTMLDivElement>(null);
   const [selectedIdx, setSelectedIdx] = useState<number>(JOURNEY_DATA.length - 1);
+  const activeMilestone = JOURNEY_DATA[selectedIdx];
+  const activeVersion = RELEASE_VERSIONS[selectedIdx] || `v1.${selectedIdx}.0`;
+
+  const stepPrev = () =>
+    setSelectedIdx((prev) => (prev > 0 ? prev - 1 : JOURNEY_DATA.length - 1));
+  const stepNext = () =>
+    setSelectedIdx((prev) => (prev < JOURNEY_DATA.length - 1 ? prev + 1 : 0));
 
   return (
     <section
       id="journey"
-      aria-label="Engineering Journey"
-      className="py-24 px-4 sm:px-6 max-w-6xl mx-auto border-t border-[#E4DFD3]"
+      aria-label="Engineering Journey & Release History"
+      className="py-16 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto"
     >
       {/* Section Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
         <div>
-          <h2
-            className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#1F211F]"
-            style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
-          >
+          <span className="font-mono-code text-xs uppercase tracking-wider font-bold text-[#2CBAC9]">
+            02 // RELEASE HISTORY & MILESTONES
+          </span>
+          <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#084463] tracking-tight mt-1">
             JOURNEY
           </h2>
+          <SquiggleUnderline className="w-32 h-3 mt-0.5" color="#2CBAC9" />
         </div>
-        <p className="text-sm sm:text-base text-[#5C5F5B] max-w-md">
-          A continuous progression from algorithmic foundations and community initiatives
-          to enterprise systems, open source, leadership development, and scalable AI infrastructure.
+
+        <p className="font-hand text-2xl text-[#084463]/85">
+          click any version tag along the path to inspect the release notes ★
         </p>
       </div>
 
-      {/* Horizontal Timeline Track (Restored Original Published Structure) */}
-      <div
-        ref={scrollRef}
-        className="overflow-x-auto overflow-y-hidden pb-8 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 scrollbar-thin"
-        style={{ scrollbarWidth: "thin", scrollbarColor: "#E4DFD3 transparent" }}
-      >
-        <div
-          className="relative grid gap-6 pb-4"
-          style={{
-            minWidth: "max-content",
-            width: "100%",
-            gridTemplateColumns: `repeat(${JOURNEY_DATA.length}, minmax(260px, 320px))`,
-            paddingLeft: "16px",
-            paddingRight: "32px",
-          }}
-        >
-          {/* Subtle Curved Horizontal Path Running Through the Marker Row */}
-          <svg
-            className="pointer-events-none absolute left-7 right-12 top-0.5 h-5 w-[calc(100%-4.75rem)] z-0 overflow-visible"
-            viewBox="0 0 1000 20"
-            preserveAspectRatio="none"
-            aria-hidden="true"
+      {/* Horizontal Hand-Drawn Timeline Track */}
+      <div className="sketch-card p-5 sm:p-7 bg-[#FFFCF0]">
+        <div className="flex items-center justify-between gap-2 mb-4 text-xs font-mono-code text-[#084463]/80">
+          <span className="inline-flex items-center gap-1.5 font-bold">
+            <GitCommitHorizontal className="w-4 h-4 text-[#2CBAC9]" />
+            <span>CHANGELOG: 2023 → NOW ({JOURNEY_DATA.length} RELEASES)</span>
+          </span>
+          <span className="hidden sm:inline font-semibold text-[#084463]">
+            Selected: {activeVersion} · {activeMilestone.title}
+          </span>
+        </div>
+
+        <div className="overflow-x-auto pb-3 -mx-2 px-2">
+          <div className="relative min-w-[780px] pt-3 pb-2">
+            {/* Hand-Drawn Wavy Ink Path + Arrowhead */}
+            <svg
+              className="pointer-events-none absolute left-8 right-6 top-[66px] h-6 w-[calc(100%-3.5rem)] z-0 overflow-visible"
+              viewBox="0 0 1000 28"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M 0 14 Q 45 5, 90 14 T 180 14 T 270 14 T 360 14 T 450 14 T 540 14 T 630 14 T 720 14 T 810 14 T 900 14 T 992 14"
+                fill="none"
+                stroke="#084463"
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+              <path
+                d="M 982 6 L 998 14 L 982 22"
+                fill="none"
+                stroke="#084463"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+
+            {/* Version Tag Nodes */}
+            <div className="relative z-10 grid grid-cols-8 gap-2">
+              {JOURNEY_DATA.map((milestone, idx) => {
+                const isActive = selectedIdx === idx;
+                const isNow = milestone.tag === "NOW";
+                const version = RELEASE_VERSIONS[idx] || `v1.${idx}.0`;
+                const shortLabel = SHORT_LABELS[idx] || milestone.date;
+
+                return (
+                  <button
+                    key={milestone.date}
+                    id={`milestone-${idx}`}
+                    type="button"
+                    onClick={() => setSelectedIdx(idx)}
+                    aria-pressed={isActive}
+                    className="group flex flex-col items-center text-center cursor-pointer focus:outline-none"
+                  >
+                    {/* Semantic Version Pill Bubble */}
+                    <span
+                      className={`relative px-3 py-1 rounded-xl font-mono-code text-xs font-bold border-2 border-[#084463] transition-all ${isActive
+                          ? "bg-[#FFC64F] text-[#084463] -translate-y-1 shadow-[2px_3px_0_#084463]"
+                          : isNow
+                            ? "bg-[#FFC64F]/60 text-[#084463] group-hover:-translate-y-0.5"
+                            : "bg-[#6BB9D4]/45 group-hover:bg-[#6BB9D4]/75 text-[#084463] group-hover:-translate-y-0.5"
+                        }`}
+                    >
+                      {version}
+                      {/* Little pointer triangle under version pill */}
+                      <span
+                        className="block w-2 h-2 rotate-45 border-r-2 border-b-2 border-[#084463] mx-auto -mb-2 mt-0.5"
+                        style={{
+                          backgroundColor: isActive
+                            ? "#FFC64F"
+                            : isNow
+                              ? "#FFE19C"
+                              : "#B9DDEC",
+                        }}
+                      />
+                    </span>
+
+                    {/* Circular Node on the Wavy Line */}
+                    <span
+                      className={`mt-3.5 w-5 h-5 rounded-full border-2 border-[#084463] flex items-center justify-center transition-transform group-hover:scale-110 ${isActive
+                          ? "bg-[#FFC64F] ring-4 ring-[#FFC64F]/45 scale-110"
+                          : "bg-[#6BB9D4]"
+                        }`}
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#084463]" />
+                    </span>
+
+                    {/* Label Below Node */}
+                    <span
+                      className={`mt-2.5 text-xs font-heading font-bold leading-tight px-1.5 py-0.5 rounded-md ${isActive
+                          ? "bg-[#FFC64F] text-[#084463]"
+                          : "text-[#084463]/85 group-hover:text-[#084463]"
+                        }`}
+                    >
+                      {shortLabel}
+                    </span>
+                    <span className="text-[10px] font-mono-code text-[#084463]/60 mt-0.5">
+                      {milestone.date}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Active Release Notes Detail Card */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeMilestone.date}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22 }}
+            className="mt-6 p-5 sm:p-6 rounded-2xl bg-[#FFF6D9] border-2 border-[#084463] shadow-[3px_3px_0_#084463]"
           >
-            <path
-              d="M 0 10 Q 70 4, 142 10 T 285 10 T 428 10 T 571 10 T 714 10 T 857 10 T 1000 10"
-              fill="none"
-              stroke="#E4DFD3"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-            />
-          </svg>
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 mb-4 border-b-2 border-dashed border-[#084463]/20">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="px-3 py-1 rounded-full bg-[#FFC64F] border-2 border-[#084463] font-mono-code text-xs font-bold text-[#084463]">
+                  {activeVersion}
+                </span>
+                <span className="font-mono-code text-xs font-bold text-[#084463]">
+                  {activeMilestone.date}
+                </span>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#2CBAC9]/30 border border-[#084463] font-mono-code text-[10px] font-bold uppercase text-[#084463]">
+                  {activeMilestone.tag}
+                </span>
+              </div>
 
-          {JOURNEY_DATA.map((milestone, idx) => {
-            const isNow = milestone.tag === "NOW";
-            const isActive = selectedIdx === idx;
-
-            return (
-              <motion.article
-                key={milestone.date}
-                id={`milestone-${idx}`}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.5, delay: idx * 0.06 }}
-                onClick={() => setSelectedIdx(idx)}
-                className="relative z-10 flex flex-col items-start text-left group h-full cursor-pointer"
-              >
-                {/* Circular Marker / Dot on top of the line */}
+              {/* Prev / Next Milestone Stepper */}
+              <div className="flex items-center gap-1.5">
                 <button
                   type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setSelectedIdx(idx);
-                  }}
-                  aria-label={`Select milestone ${milestone.title}`}
-                  className={`w-6 h-6 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-110 z-10 cursor-pointer ${
-                    isNow || isActive
-                      ? "bg-[#1F211F] ring-4 ring-[#EFB323]/45 shadow-sm"
-                      : "bg-[#F8F5ED] border-2 border-[#174F91] ring-4 ring-[#F8F5ED]"
-                  }`}
+                  onClick={stepPrev}
+                  className="p-1.5 rounded-lg bg-[#FFFCF0] hover:bg-[#FFC64F] border-2 border-[#084463] text-[#084463] cursor-pointer"
+                  aria-label="Previous release milestone"
                 >
-                  {isNow || isActive ? (
-                    <span className="w-2 h-2 rounded-full bg-[#EFB323] animate-pulse" />
-                  ) : (
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#174F91]" />
-                  )}
+                  <ChevronLeft className="w-4 h-4" />
                 </button>
-
-                {/* Vertical Connector Line to Card */}
-                <div
-                  className={`w-[2px] h-3 ml-[11px] transition-colors ${
-                    isActive || isNow ? "bg-[#EFB323]" : "bg-[#E4DFD3]"
-                  }`}
-                  aria-hidden="true"
-                />
-
-                {/* Card Container */}
-                <div
-                  className={`w-full flex-1 flex flex-col justify-between p-5 rounded-xl border transition-all duration-300 ${
-                    isNow || isActive
-                      ? "bg-[#FFFDF8] border-[#EFB323] shadow-md ring-1 ring-[#EFB323]/35"
-                      : "bg-[#FFFDF8]/90 hover:bg-[#FFFDF8] border-[#E4DFD3] hover:border-[#174F91]/40 hover:shadow-sm"
-                  }`}
+                <button
+                  type="button"
+                  onClick={stepNext}
+                  className="p-1.5 rounded-lg bg-[#FFFCF0] hover:bg-[#FFC64F] border-2 border-[#084463] text-[#084463] cursor-pointer"
+                  aria-label="Next release milestone"
                 >
-                  <div>
-                    {/* Date and Tag */}
-                    <div className="flex items-center justify-between gap-2 flex-wrap mb-3">
-                      <span className="text-[11px] font-mono font-bold text-[#174F91] tracking-wider uppercase">
-                        {milestone.date}
-                      </span>
-                      <span
-                        className={`text-[9px] font-mono tracking-widest uppercase px-2 py-0.5 rounded-full border shrink-0 ${
-                          isNow || isActive
-                            ? "bg-[#EFB323]/25 border-[#EFB323] text-[#1F211F] font-semibold"
-                            : "bg-[#FFFDF8] border-[#E4DFD3] text-[#5C5F5B]"
-                        }`}
-                      >
-                        {milestone.tag}
-                      </span>
-                    </div>
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
 
-                    {/* Title */}
-                    <h3 className="text-sm font-bold text-[#1F211F] tracking-tight leading-snug">
-                      {milestone.title}
-                    </h3>
-
-                    {/* Organization */}
-                    {milestone.organization && (
-                      <p className="mt-1 text-xs font-semibold text-[#174F91]/85 leading-snug">
-                        {milestone.organization}
-                      </p>
-                    )}
-
-                    {/* Description */}
-                    <p className="mt-2.5 text-xs text-[#5C5F5B] leading-relaxed">
-                      {milestone.description}
-                    </p>
-                  </div>
-
-                  {/* Key Takeaway / Focus */}
-                  {milestone.keyTakeaway && (
-                    <div className="mt-4 pt-3 border-t border-[#E4DFD3]/70 w-full">
-                      <span className="font-mono text-[#174F91] font-semibold uppercase text-[10px] block mb-1">
-                        Key Takeaways:
-                      </span>
-                      <p className="text-[11px] text-[#5C5F5B] leading-relaxed bg-[#F8F5ED]/90 rounded-md p-2.5 border border-[#E4DFD3]/50">
-                        {milestone.keyTakeaway}
-                      </p>
-                    </div>
-                  )}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <div className="lg:col-span-7 space-y-2">
+                <div className="flex items-center gap-2">
+                  <DoodleStar className="w-5 h-5 shrink-0" />
+                  <h3 className="font-heading text-lg sm:text-xl font-extrabold text-[#084463]">
+                    {activeMilestone.title}
+                  </h3>
                 </div>
-              </motion.article>
-            );
-          })}
-        </div>
-      </div>
+                {activeMilestone.organization && (
+                  <p className="font-mono-code text-xs font-bold text-[#2CBAC9] uppercase tracking-wide">
+                    {activeMilestone.organization}
+                  </p>
+                )}
+                <p className="text-sm sm:text-base text-[#084463]/90 leading-relaxed pt-1">
+                  {activeMilestone.description}
+                </p>
+              </div>
 
-      {/* Scroll hint */}
-      <p className="mt-3 text-center sm:text-left text-[11px] font-mono text-[#5C5F5B]/75 lg:hidden select-none">
-        ← scroll horizontally to explore full journey →
-      </p>
+              {activeMilestone.keyTakeaway && (
+                <div className="lg:col-span-5 p-4 rounded-xl bg-[#FFFCF0] border-2 border-[#084463]">
+                  <div className="flex items-center gap-1.5 font-mono-code text-[11px] font-bold uppercase text-[#084463] mb-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-[#2CBAC9]" />
+                    <span>RELEASE NOTES & TAKEAWAYS</span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-[#084463]/85 leading-relaxed">
+                    {activeMilestone.keyTakeaway}
+                  </p>
+                </div>
+              )}
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
     </section>
   );
 };

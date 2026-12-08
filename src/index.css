@@ -1,23 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-display: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-heading: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-hand: "Caveat", cursive;
   --font-mono: "JetBrains Mono", monospace;
 
-  /* Approved Visual Identity — Palette 4 */
-  --color-canvas: #F8F5ED;               /* Floral White - Main background */
-  --color-surface: #FFFDF8;              /* Porcelain - Secondary background */
-  --color-content: #1F211F;              /* Carbon Black - Primary text */
-  --color-accent-yellow: #EFB323;        /* Sunflower Gold - Primary yellow */
-  --color-accent-yellow-light: #FFD66B;  /* Mustard - Light yellow */
-  --color-accent-blue: #174F91;          /* Steel Azure - Primary blue */
-  --color-accent-blue-light: #4C83BC;    /* Steel Blue - Secondary blue */
-
-  /* Warm Palette 4 Neutral Support */
-  --color-muted: #5C5F5B;
-  --color-border: #E4DFD3;
+  /* @bhavadharani/portfolio — Sketchbook & npm Visual Identity */
+  --color-cream: #FFF6D9;
+  --color-paper: #FFFCF0;
+  --color-ink: #084463;
+  --color-yellow: #FFC64F;
+  --color-sky: #6BB9D4;
+  --color-cyan: #2CBAC9;
 }
 
 html {
@@ -26,39 +21,109 @@ html {
 }
 
 body {
-  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-color: #F8F5ED;
-  color: #1F211F;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #FFF6D9;
+  color: #084463;
+  background-image: radial-gradient(rgba(8, 68, 99, 0.06) 1px, transparent 1px);
+  background-size: 26px 26px;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 
-::selection {
-  background: rgba(239, 179, 35, 0.32);
-  color: #1F211F;
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
-.font-serif-italic {
-  font-family: "Instrument Serif", Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
+.font-hand {
+  font-family: "Caveat", cursive;
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", monospace;
+}
+
+::selection {
+  background: rgba(255, 198, 79, 0.55);
+  color: #084463;
+}
+
+/* Sketchbook card & sticker helpers */
+.sketch-card {
+  background-color: #FFFCF0;
+  border: 2.5px solid #084463;
+  border-radius: 22px 26px 24px 20px / 20px 24px 22px 26px;
+  box-shadow: 4px 5px 0px #084463;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.sketch-card-sky {
+  background: linear-gradient(145deg, rgba(107, 185, 212, 0.36) 0%, rgba(107, 185, 212, 0.22) 100%);
+  border: 2.5px solid #084463;
+  border-radius: 18px 22px 20px 19px / 21px 18px 22px 19px;
+  box-shadow: 3px 4px 0px #084463;
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.sketch-card-sky:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 6px 0px #084463;
+}
+
+.sketch-btn-yellow {
+  background-color: #FFC64F;
+  color: #084463;
+  border: 2.5px solid #084463;
+  box-shadow: 3px 4px 0px #084463;
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.sketch-btn-yellow:hover {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 4.5px 5.5px 0px #084463;
+  background-color: #ffd16e;
+}
+
+.sketch-btn-yellow:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1.5px 2px 0px #084463;
+}
+
+.sketch-pill {
+  border: 2px solid #084463;
+  box-shadow: 2px 2.5px 0px #084463;
+}
+
+/* Lined notebook paper surface for Field Notes / Blogs */
+.notebook-paper {
+  background-color: #FFFCF0;
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 27px,
+    rgba(107, 185, 212, 0.28) 27px,
+    rgba(107, 185, 212, 0.28) 28px
+  );
 }
 
 /* Custom subtle scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #F8F5ED;
+  background: #FFF6D9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D6CFC0;
+  background: #6BB9D4;
+  border: 2px solid #FFF6D9;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #174F91;
+  background: #084463;
 }

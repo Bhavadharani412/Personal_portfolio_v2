@@ -16,7 +16,7 @@ const HOST =
   process.env.HOST ||
   (process.env.NODE_ENV === "production" ? "0.0.0.0" : "127.0.0.1");
 
-app.use("/api/*", express.text({ type: "*/*", limit: "1mb" }));
+app.use("/api", express.text({ type: "*/*", limit: "1mb" }));
 
 const workerEnv: Env = {
   GROQ_API_KEY: process.env.GROQ_API_KEY,
@@ -30,7 +30,7 @@ const workerEnv: Env = {
 };
 
 // Delegate API requests to Cloudflare Worker Handler for 1:1 parity
-app.all("/api/*", async (req, res) => {
+app.use("/api", async (req, res) => {
   const fullUrl = `${req.protocol}://${req.get("host")}${req.originalUrl}`;
   const requestHeaders = new Headers();
 
@@ -77,7 +77,7 @@ async function start() {
   } else {
     const distPath = path.join(__dirname, "dist");
     app.use(express.static(distPath));
-    app.get("*", (_req, res) => {
+    app.get("/{*splat}", (_req, res) => {
       res.sendFile(path.join(distPath, "index.html"));
     });
   }

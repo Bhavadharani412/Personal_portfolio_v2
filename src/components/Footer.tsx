@@ -1,12 +1,9 @@
 import React, { useState } from "react";
-import { ArrowUp, ShieldCheck, Cpu, X } from "lucide-react";
+import { ArrowUp, ShieldCheck, X } from "lucide-react";
 import { ENGINEER_PROFILE } from "../data/portfolioData";
+import { DoodleCube, DoodleStar, SquiggleUnderline } from "./Doodles";
 
-interface FooterProps {
-  onNavigateEngineering?: () => void;
-}
-
-export const Footer: React.FC<FooterProps> = ({ onNavigateEngineering }) => {
+export const Footer: React.FC = () => {
   const [privacyOpen, setPrivacyOpen] = useState(false);
 
   const scrollToTop = () => {
@@ -25,88 +22,91 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateEngineering }) => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="py-14 px-4 sm:px-6 max-w-6xl mx-auto border-t border-[#E4DFD3] text-xs text-[#5C5F5B]">
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-[#E4DFD3]/80">
+    <footer className="pt-10 pb-14 px-4 sm:px-6 max-w-6xl mx-auto text-xs text-[#084463]">
+      {/* Handwritten "Thanks for stopping by! ♡" Sketchbook Sign-off */}
+      <div className="flex flex-col items-center justify-center text-center pb-10">
+        <div className="inline-flex items-center gap-2.5">
+          <DoodleStar className="w-5 h-5 -rotate-12" />
+          <span className="font-hand text-3xl sm:text-4xl font-bold text-[#084463]">
+            Thanks for stopping by! <span className="text-[#2CBAC9]">♡</span>
+          </span>
+          <DoodleStar className="w-4 h-4 rotate-12" fill="#6BB9D4" />
+        </div>
+        <SquiggleUnderline className="w-52 h-3 mt-0.5" color="#FFC64F" />
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 py-9 border-t-2 border-b-2 border-dashed border-[#084463]/30">
         {/* Identity & Tagline */}
         <div className="md:col-span-5 space-y-3">
           <div className="flex items-center gap-2.5">
-            <span className="w-7 h-7 rounded-full bg-[#EFB323] text-[#1F211F] font-bold text-[11px] grid place-items-center">
-              BK
-            </span>
-            <span
-              className="text-base font-bold tracking-tight text-[#1F211F]"
-              style={{ fontFamily: "'Outfit', sans-serif" }}
-            >
-              {ENGINEER_PROFILE.name} K
-            </span>
+            <DoodleCube className="w-8 h-8" />
+            <div>
+              <span className="block font-heading text-base font-extrabold tracking-tight text-[#084463]">
+                {ENGINEER_PROFILE.name} K
+              </span>
+              <span className="block font-mono-code text-[10px] text-[#084463]/70">
+                @bhavadharani/portfolio · v2.0.0
+              </span>
+            </div>
           </div>
-          <p className="text-xs text-[#5C5F5B] leading-relaxed max-w-sm">
-            {ENGINEER_PROFILE.tagline} Built with curiosity, engineering discipline, and care.
+          <p className="text-xs text-[#084463]/80 leading-relaxed max-w-sm">
+            {ENGINEER_PROFILE.tagline} Made with curiosity, clean architecture, and a notebook touch.
           </p>
         </div>
 
-        {/* Useful Navigation */}
+        {/* Chapters Navigation */}
         <div className="md:col-span-4 space-y-2.5">
-          <div className="font-mono text-[10px] uppercase tracking-wider text-[#174F91] font-bold">
-            Navigation
+          <div className="font-mono-code text-[10px] uppercase tracking-wider text-[#2CBAC9] font-bold">
+            CHAPTERS
           </div>
-          <div className="grid grid-cols-2 gap-2 text-xs font-medium text-[#1F211F]">
-            <button onClick={() => scrollTo("home")} className="text-left hover:text-[#174F91] cursor-pointer">
+          <div className="grid grid-cols-2 gap-2 text-xs font-heading font-bold text-[#084463]">
+            <button onClick={() => scrollTo("home")} className="text-left hover:text-[#2CBAC9] cursor-pointer">
               Home
             </button>
-            <button onClick={() => scrollTo("about")} className="text-left hover:text-[#174F91] cursor-pointer">
-              About
+            <button onClick={() => scrollTo("about")} className="text-left hover:text-[#2CBAC9] cursor-pointer">
+              About (README)
             </button>
-            <button onClick={() => scrollTo("journey")} className="text-left hover:text-[#174F91] cursor-pointer">
+            <button onClick={() => scrollTo("journey")} className="text-left hover:text-[#2CBAC9] cursor-pointer">
               Journey
             </button>
-            <button onClick={() => scrollTo("projects")} className="text-left hover:text-[#174F91] cursor-pointer">
-              Works
+            <button onClick={() => scrollTo("projects")} className="text-left hover:text-[#2CBAC9] cursor-pointer">
+              Projects
             </button>
-            <button onClick={() => scrollTo("blogs")} className="text-left hover:text-[#174F91] cursor-pointer">
+            <button onClick={() => scrollTo("blogs")} className="text-left hover:text-[#2CBAC9] cursor-pointer">
               Blogs
             </button>
-            <button onClick={() => scrollTo("open-source")} className="text-left hover:text-[#174F91] cursor-pointer">
+            <button onClick={() => scrollTo("open-source")} className="text-left hover:text-[#2CBAC9] cursor-pointer">
               Open Source
             </button>
-            <button onClick={() => scrollTo("skills")} className="text-left hover:text-[#174F91] cursor-pointer">
+            <button onClick={() => scrollTo("skills")} className="text-left hover:text-[#2CBAC9] cursor-pointer">
               Skills
             </button>
-            <button onClick={() => scrollTo("contact")} className="text-left hover:text-[#174F91] cursor-pointer">
+            <button onClick={() => scrollTo("contact")} className="text-left hover:text-[#2CBAC9] cursor-pointer">
               Contact
             </button>
           </div>
         </div>
 
-        {/* Standard & External Links */}
+        {/* Profiles & Privacy */}
         <div className="md:col-span-3 space-y-2.5">
-          <div className="font-mono text-[10px] uppercase tracking-wider text-[#174F91] font-bold">
-            Profiles, Architecture & Privacy
+          <div className="font-mono-code text-[10px] uppercase tracking-wider text-[#2CBAC9] font-bold">
+            PROFILES & PRIVACY
           </div>
-          <div className="flex flex-col gap-2 text-xs font-medium text-[#1F211F]">
-            <a href={ENGINEER_PROFILE.socials.github} target="_blank" rel="noreferrer" className="hover:text-[#174F91]">
+          <div className="flex flex-col gap-2 text-xs font-heading font-bold text-[#084463]">
+            <a href={ENGINEER_PROFILE.socials.github} target="_blank" rel="noreferrer" className="hover:text-[#2CBAC9]">
               GitHub ↗
             </a>
-            <a href={ENGINEER_PROFILE.socials.linkedin} target="_blank" rel="noreferrer" className="hover:text-[#174F91]">
+            <a href={ENGINEER_PROFILE.socials.linkedin} target="_blank" rel="noreferrer" className="hover:text-[#2CBAC9]">
               LinkedIn ↗
             </a>
-            <a href={ENGINEER_PROFILE.socials.hashnode} target="_blank" rel="noreferrer" className="hover:text-[#174F91]">
+            <a href={ENGINEER_PROFILE.socials.hashnode} target="_blank" rel="noreferrer" className="hover:text-[#2CBAC9]">
               Hashnode ↗
             </a>
-            {onNavigateEngineering && (
-              <button
-                onClick={onNavigateEngineering}
-                className="inline-flex items-center gap-1.5 text-left text-[#174F91] hover:text-[#1F211F] font-semibold cursor-pointer"
-              >
-                <Cpu className="w-3.5 h-3.5 text-[#EFB323]" />
-                <span>How This Site Works (/engineering)</span>
-              </button>
-            )}
             <button
               onClick={() => setPrivacyOpen(true)}
-              className="inline-flex items-center gap-1.5 text-left text-[#5C5F5B] hover:text-[#1F211F] cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-left text-[#084463]/80 hover:text-[#084463] cursor-pointer"
             >
-              <ShieldCheck className="w-3.5 h-3.5 text-[#174F91]" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#2CBAC9]" />
               <span>Privacy & Telemetry Note</span>
             </button>
           </div>
@@ -115,16 +115,18 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateEngineering }) => {
 
       {/* Bottom Copyright & Back-to-Top Row */}
       <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-2 text-center sm:text-left font-mono text-[11px]">
-          <span>© {currentYear} Bhavadharani K. All rights reserved.</span>
-          <span className="hidden sm:inline text-[#E4DFD3]">•</span>
-          <span className="text-[#174F91]">Made with curiosity and care.</span>
+        <div className="flex flex-wrap items-center gap-2 text-center sm:text-left font-mono-code text-[11px] text-[#084463]/80">
+          <span>© {currentYear} Bhavadharani K.</span>
+          <span className="hidden sm:inline">•</span>
+          <span className="font-hand text-base font-bold text-[#084463]">
+            made with curiosity & care ♡
+          </span>
         </div>
 
         <button
           id="back-to-top-btn"
           onClick={scrollToTop}
-          className="group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FFFDF8] hover:bg-[#EFB323] border border-[#E4DFD3] hover:border-[#EFB323] text-[#1F211F] font-semibold transition-all cursor-pointer shadow-2xs"
+          className="group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FFFCF0] hover:bg-[#FFC64F] border-2 border-[#084463] shadow-[2px_3px_0_#084463] text-[#084463] font-heading font-bold transition-all cursor-pointer"
           aria-label="Back to top"
         >
           <span>Back to top</span>
@@ -135,36 +137,36 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateEngineering }) => {
       {/* Privacy & Data Handling Notice Modal */}
       {privacyOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1F211F]/45 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#084463]/45 backdrop-blur-xs"
           onClick={() => setPrivacyOpen(false)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md bg-[#FFFDF8] border border-[#E4DFD3] rounded-3xl p-6 shadow-2xl space-y-3"
+            className="w-full max-w-md sketch-card p-6 bg-[#FFFCF0] space-y-3"
           >
-            <div className="flex items-center justify-between border-b border-[#E4DFD3] pb-2.5">
-              <span className="font-mono text-xs font-bold text-[#174F91]">
+            <div className="flex items-center justify-between border-b-2 border-dashed border-[#084463]/25 pb-2.5">
+              <span className="font-mono-code text-xs font-bold text-[#084463]">
                 PRIVACY & DATA HANDLING NOTICE
               </span>
               <button
                 onClick={() => setPrivacyOpen(false)}
-                className="p-1 rounded-full hover:bg-[#F8F5ED] text-[#5C5F5B] cursor-pointer"
+                className="p-1 rounded-full bg-[#FFF6D9] hover:bg-[#FFC64F] border border-[#084463] text-[#084463] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="space-y-2 text-xs text-[#5C5F5B] leading-relaxed">
+            <div className="space-y-2 text-xs text-[#084463]/90 leading-relaxed">
               <p>
-                <strong className="text-[#1F211F]">What is collected:</strong> A random, non-persistent{" "}
-                <code className="font-mono">sessionStorage</code> session ID (cleared when you close the tab), referral/UTM source tags, and anonymous interaction events (such as project views or link clicks). No cookies or third-party ad trackers are used.
+                <strong className="text-[#084463]">What is collected:</strong> A random, non-persistent{" "}
+                <code className="font-mono-code">sessionStorage</code> session ID (cleared when you close the tab), referral/UTM source tags, and anonymous interaction events (such as project views or link clicks). No cookies or third-party ad trackers are used.
               </p>
               <p>
-                <strong className="text-[#1F211F]">AI Chat Processing:</strong> Questions submitted to Bhava 2.0 are sent through a Cloudflare Worker to{" "}
-                <strong className="text-[#1F211F]">Groq</strong> for LLM inference and logged in Cloudflare D1 to monitor answer quality and latency.
+                <strong className="text-[#084463]">AI Chat Processing:</strong> Questions submitted to Bhava 2.0 are sent through a Cloudflare Worker to{" "}
+                <strong className="text-[#084463]">Groq</strong> for LLM inference and logged in Cloudflare D1 to monitor answer quality and latency.
               </p>
               <p>
-                <strong className="text-[#1F211F]">30-Day Retention Purge:</strong> Raw chat question content in D1 is automatically scrubbed and replaced with{" "}
-                <code className="font-mono">[purged]</code> after 30 days via a scheduled Worker cron job.
+                <strong className="text-[#084463]">30-Day Retention Purge:</strong> Raw chat question content in D1 is automatically scrubbed and replaced with{" "}
+                <code className="font-mono-code">[purged]</code> after 30 days via a scheduled Worker cron job.
               </p>
             </div>
           </div>

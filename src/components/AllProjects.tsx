@@ -12,43 +12,37 @@ export const AllProjects: React.FC<AllProjectsProps> = ({ onBack }) => {
   return (
     <section
       id="all-projects"
-      aria-label="All Works"
-      className="py-28 px-4 sm:px-6 max-w-6xl mx-auto"
+      aria-label="All Published Packages"
+      className="py-24 px-4 sm:px-6 max-w-6xl mx-auto"
     >
-      {/* Back navigation */}
       <motion.div
         initial={{ opacity: 0, x: -12 }}
         animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.4 }}
+        transition={{ duration: 0.35 }}
         className="mb-10"
       >
         <button
           id="all-projects-back-btn"
           onClick={onBack}
-          className="group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FFFDF8] border border-[#E4DFD3] text-xs font-mono font-semibold text-[#1F211F] hover:border-[#EFB323] transition-colors cursor-pointer"
+          className="sketch-btn-yellow inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-heading font-extrabold cursor-pointer"
         >
-          <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" />
+          <ArrowLeft className="w-4 h-4" />
           <span>Back to Portfolio</span>
         </button>
       </motion.div>
 
-      {/* Section Header */}
       <div className="mb-12">
-        <span className="text-[11px] font-mono tracking-[0.14em] uppercase text-[#174F91] font-semibold">
-          COMPLETE ARCHIVE // {PROJECTS_DATA.length} SYSTEMS
+        <span className="text-xs font-mono-code tracking-wider uppercase text-[#2CBAC9] font-bold">
+          COMPLETE ARCHIVE // {PROJECTS_DATA.length} PACKAGES
         </span>
-        <h2
-          className="mt-2 text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#1F211F]"
-          style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
-        >
-          ALL WORKS
+        <h2 className="mt-1 font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-[#084463]">
+          ALL PROJECTS
         </h2>
-        <p className="mt-3 text-sm sm:text-base text-[#5C5F5B] max-w-xl">
-          Every project I've built — from developer tools and AI backends to distributed collaboration and learning systems.
+        <p className="mt-2 text-sm sm:text-base text-[#084463]/80 max-w-xl">
+          Every package I've built — from developer tools and AI backends to distributed collaboration and learning systems.
         </p>
       </div>
 
-      {/* All projects grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
         {PROJECTS_DATA.map((project, index) => (
           <ProjectCard key={project.id} project={project} index={index} />

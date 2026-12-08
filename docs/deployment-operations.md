@@ -114,7 +114,7 @@ Never make undocumented production schema changes manually.
 
 ## 6. Vercel Deployment (React 19 + Vite SPA)
 
-Vercel builds and serves the Vite static bundle (`npm run build` → `dist/`) and applies `vercel.json` SPA rewrites (`/engineering` → `/index.html`) and security headers.
+Vercel builds and serves the Vite static bundle (`npm run build` → `dist/`) and applies `vercel.json` security headers.
 
 1. Create a separate Vercel project for `Personal_portfolio_v2` during staging verification before cutting over `bhavadharani.me`.
 2. Set `VITE_API_BASE` in Vercel Environment Variables (staging Worker URL during Phase 3; `https://api.bhavadharani.me` for production cutover). Since Vite inlines `VITE_API_BASE` at build time, redeploy after changing it.

@@ -20,7 +20,7 @@ Visitor
    | HTTPS
    v
 Vercel (React 19 + Vite SPA)
-   |-- Portfolio UI & /engineering trust page
+   |-- Portfolio UI
    |-- Projects / writings
    |-- Chat UI (Bhava 2.0 + source citations + feedback)
    `-- Analytics events (apiUrl + keepalive)
@@ -52,7 +52,7 @@ Repository Markdown (content/*.md)
 
 | Layer | Technology | Responsibility |
 |---|---|---|
-| Frontend | React 19 + Vite 6 + TypeScript | Portfolio SPA & `/engineering` trust layer |
+| Frontend | React 19 + Vite 6 + TypeScript | Portfolio SPA |
 | Hosting | Vercel | Web deployment and delivery |
 | API | Cloudflare Workers | Server-side API boundary |
 | Database | Cloudflare D1 | Relational analytics, chat data & daily budget |
@@ -68,7 +68,7 @@ No Redis, vector database, separate backend server, or paid analytics platform i
 
 ### React + Vite / Vercel
 
-Responsible for rendering the portfolio, project details, writing content, `/engineering` architecture overview, chatbot UI, session-scoped attribution capture (`sessionStorage`), and browser-side event collection via `VITE_API_BASE`.
+Responsible for rendering the portfolio, project details, writing content, chatbot UI, session-scoped attribution capture (`sessionStorage`), and browser-side event collection via `VITE_API_BASE`.
 
 It must never contain Groq keys, database credentials, or private analytics credentials.
 
