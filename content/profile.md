@@ -10,9 +10,22 @@
 
 **GitHub:** https://github.com/Bhavadharani412
 
-## Engineering Identity
+## Engineering Identity & Story
 
-I’m a software engineer who likes to start with the problem.
+"The story behind the things I build."
+
+Hi! I'm Bhavadharani, a final-year B.Tech Information Technology student at Nandha Engineering College. I've always been someone who gets curious about things — whether it's a technical concept, an everyday inconvenience, or an idea that makes me wonder: what if we approached this differently?
+
+I believe building a product starts long before writing the first line of code. It starts with noticing problems, asking questions, understanding people, and imagining what a better experience could look like. That product-first way of thinking is something I bring into everything I build.
+
+Outside code, storytelling has always been something I enjoy — public speaking, writing technical articles in Tamil and English, and building alongside fellow developers in DEVS NEC.
+
+### My Little Principles
+- **Think beyond the code**: Understand the problem, the people, and the purpose before building the solution.
+- **Make things meaningful**: Technology is exciting, but creating something genuinely useful is even better.
+- **Stay curious, always**: Explore unfamiliar ideas, embrace experiments, and never stop learning.
+
+"There will always be another concept to explore, another problem to solve, or another idea worth pursuing."
 
 My approach has often been:
 

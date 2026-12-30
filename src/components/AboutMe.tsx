@@ -1,25 +1,25 @@
 import React from "react";
-import { BookOpen, Compass, Users } from "lucide-react";
+import { Compass, HeartHandshake, Sparkles } from "lucide-react";
 import { DoodleStar, SquiggleUnderline } from "./Doodles";
 
 export const AboutMe: React.FC = () => {
-  const values = [
+  const principles = [
     {
-      title: "Think clearly",
-      desc: "Understand the problem before reaching for a solution.",
+      title: "Think beyond the code",
+      desc: "Understand the problem, the people, and the purpose before building the solution.",
       icon: Compass,
       bg: "#FFC64F",
     },
     {
-      title: "Build responsibly",
-      desc: "Care about reliability, privacy, and the details.",
-      icon: BookOpen,
+      title: "Make things meaningful",
+      desc: "Technology is exciting, but creating something genuinely useful is even better.",
+      icon: HeartHandshake,
       bg: "#6BB9D4",
     },
     {
-      title: "Keep growing",
-      desc: "Learn in public and make progress measurable.",
-      icon: Users,
+      title: "Stay curious, always",
+      desc: "Explore unfamiliar ideas, embrace experiments, and never stop learning.",
+      icon: Sparkles,
       bg: "#2CBAC9",
     },
   ];
@@ -41,8 +41,8 @@ export const AboutMe: React.FC = () => {
           </h2>
           <SquiggleUnderline className="w-36 h-3 mt-0.5" color="#FFC64F" />
         </div>
-        <p className="font-hand text-2xl text-[#084463]/85 -rotate-1">
-          always learning, documenting & shipping with care ♡
+        <p className="font-hand text-2xl sm:text-3xl font-bold text-[#084463] -rotate-1">
+          The story behind the things I build.
         </p>
       </div>
 
@@ -53,7 +53,7 @@ export const AboutMe: React.FC = () => {
           <span className="font-hand text-2xl font-bold text-[#084463] block leading-tight">
             always
             <br />
-            learning! ↳
+            curious! ↳
           </span>
         </div>
 
@@ -63,7 +63,7 @@ export const AboutMe: React.FC = () => {
             className="absolute left-0 top-6 bottom-6 w-6 flex flex-col justify-between items-center pointer-events-none"
             aria-hidden="true"
           >
-            {[0, 1, 2, 3, 4, 5, 6].map((ring) => (
+            {[0, 1, 2, 3, 4, 5, 6, 7].map((ring) => (
               <div key={ring} className="flex items-center -ml-3">
                 <span className="w-4 h-2.5 rounded-full bg-[#6BB9D4] border-2 border-[#084463]" />
                 <span className="w-2.5 h-2.5 rounded-full bg-[#084463] -ml-1" />
@@ -78,82 +78,121 @@ export const AboutMe: React.FC = () => {
                 README.md
               </span>
               <span className="font-mono-code text-xs text-[#084463]/70">
-                @bhavadharani/portfolio · India
+                The story behind the things I build
               </span>
             </div>
 
             <div className="flex items-center gap-1.5">
               <DoodleStar className="w-5 h-5 rotate-6" />
               <span className="font-hand text-xl text-[#084463] font-bold">
-                human point of view
+                product-first builder ♡
               </span>
             </div>
           </div>
 
-          {/* Two-Column Readable Story inside README */}
+          {/* Two-Column Readable Narrative inside README */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-10 text-[15px] sm:text-base text-[#084463]/90 leading-relaxed">
             <div className="space-y-4">
-              <p className="text-base sm:text-lg font-medium text-[#084463]">
-                Hi! I’m <strong className="font-bold">Bhavadharani</strong> — a final-year{" "}
+              <p className="text-base sm:text-[17px] font-medium text-[#084463]">
+                Hi! I’m <strong className="font-bold">Bhavadharani</strong>, a final-year{" "}
                 <span className="bg-[#FFC64F]/55 px-1.5 py-0.5 rounded-md font-semibold">
                   B.Tech Information Technology
                 </span>{" "}
-                undergraduate at <strong>Nandha Engineering College</strong> who enjoys
-                building backend systems, AI developer tools, and thoughtful products.
+                student at <strong>Nandha Engineering College</strong>. I’ve always been someone
+                who gets curious about things. Sometimes it’s a technical concept, sometimes it’s
+                an everyday inconvenience, and sometimes it’s just an idea that makes me wonder,{" "}
+                <em className="font-semibold text-[#084463]">
+                  what if we approached this differently?
+                </em>
               </p>
 
               <p>
-                I like understanding why something needs to exist before deciding how to
-                build it — asking sharper questions, untangling system complexity, testing
-                assumptions, and caring deeply about the human on the other side of the screen.
+                I believe building a product starts long before writing the first line of code. It
+                starts with noticing problems, asking questions, understanding people, and
+                imagining what a better experience could look like. I naturally find myself
+                thinking about the <strong className="font-semibold text-[#084463]">why</strong>{" "}
+                behind an idea, who it is for, and whether it genuinely solves something. That
+                product-first way of thinking is something I bring into everything I build.
+              </p>
+
+              <p>
+                My interests span backend engineering, AI-powered applications, developer tools,
+                and systems that make collaboration and everyday workflows better. I enjoy
+                exploring different technologies, understanding how things connect, and figuring
+                out how to turn an idea into something practical. Whether it’s experimenting with
+                distributed systems, building with AI, or working on an entirely different kind of
+                project, I love the process of going from a rough thought to a working product.
               </p>
             </div>
 
-            <div className="space-y-4">
-              <p>
-                Currently exploring distributed collaboration (CRDTs & WebSockets),
-                edge-first serverless architectures, and grounded AI assistants that stay
-                honest and useful in the real world.
-              </p>
+            <div className="space-y-4 flex flex-col justify-between">
+              <div className="space-y-4">
+                <p>
+                  Outside the technical side of things, storytelling has always been something I
+                  enjoy. I love public speaking, writing technical articles in{" "}
+                  <strong className="font-semibold text-[#084463]">Tamil and English</strong>, and
+                  sharing ideas in ways that make people curious. Being part of{" "}
+                  <span className="underline decoration-[#2CBAC9] decoration-2 underline-offset-4 font-semibold">
+                    DEVS NEC
+                  </span>{" "}
+                  has also given me a space to connect with fellow developers, exchange
+                  perspectives, and contribute to a community of students who enjoy building things
+                  together.
+                </p>
 
-              <p>
-                Outside code, I enjoy public speaking, writing technical articles in{" "}
-                <strong className="font-semibold text-[#084463]">Tamil and English</strong>,
-                mentoring peers, and growing student builder culture through{" "}
-                <span className="underline decoration-[#2CBAC9] decoration-2 underline-offset-4 font-semibold">
-                  DEVS NEC
-                </span>
-                .
-              </p>
+                <p>
+                  I don’t want to limit myself to one technology, one domain, or one way of solving
+                  problems. There are too many interesting things to explore. For now, I’m
+                  learning, experimenting, building, and collecting stories along the way. And I
+                  hope the things I create have stories worth telling too.
+                </p>
+              </div>
+
+              {/* Creative Closing Quote Box */}
+              <div className="p-4 rounded-2xl bg-[#6BB9D4]/22 border-2 border-[#084463] shadow-[2px_3px_0_#084463]">
+                <p className="font-hand text-xl sm:text-2xl font-bold text-[#084463] leading-snug">
+                  “There will always be another concept to explore, another problem to solve, or
+                  another idea worth pursuing.”
+                </p>
+              </div>
             </div>
           </div>
 
-          {/* Three Sticker Value Notes at Bottom of README */}
-          <div className="mt-8 pt-6 border-t-2 border-dashed border-[#084463]/20 grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {values.map((val) => {
-              const Icon = val.icon;
-              return (
-                <div
-                  key={val.title}
-                  className="p-4 rounded-2xl bg-[#FFF6D9]/80 border-2 border-[#084463] shadow-[2px_3px_0_#084463] flex items-start gap-3"
-                >
+          {/* My Little Principles */}
+          <div className="mt-8 pt-6 border-t-2 border-dashed border-[#084463]/20">
+            <div className="flex items-center gap-2 mb-4">
+              <DoodleStar className="w-4 h-4" />
+              <span className="font-heading text-sm sm:text-base font-extrabold uppercase tracking-wide text-[#084463]">
+                My little principles
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {principles.map((item) => {
+                const Icon = item.icon;
+                return (
                   <div
-                    className="w-9 h-9 rounded-xl border-2 border-[#084463] flex items-center justify-center shrink-0"
-                    style={{ backgroundColor: val.bg }}
+                    key={item.title}
+                    className="p-4 rounded-2xl bg-[#FFF6D9]/85 border-2 border-[#084463] shadow-[2px_3px_0_#084463] flex items-start gap-3"
                   >
-                    <Icon className="w-4 h-4 text-[#084463]" />
+                    <div
+                      className="w-9 h-9 rounded-xl border-2 border-[#084463] flex items-center justify-center shrink-0"
+                      style={{ backgroundColor: item.bg }}
+                    >
+                      <Icon className="w-4 h-4 text-[#084463]" />
+                    </div>
+                    <div>
+                      <h3 className="font-heading text-sm font-extrabold text-[#084463]">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs text-[#084463]/85 leading-relaxed mt-1">
+                        {item.desc}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-heading text-sm font-extrabold text-[#084463]">
-                      {val.title}
-                    </h3>
-                    <p className="text-xs text-[#084463]/80 leading-relaxed mt-0.5">
-                      {val.desc}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>

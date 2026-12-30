@@ -135,22 +135,36 @@ Description: Jewelry business inventory and sales tracking application managing 
 Description: Interactive developer learning dashboard for tracking technical skill acquisition, roadmap progress, and milestone verification.`
   },
   {
+    id: "project-adaptive-skill-gap-predictor",
+    category: "project",
+    title: "Project: Adaptive Skill Gap Predictor",
+    sourceFile: "content/projects/adaptive-skill-gap-predictor.md",
+    keywords: ["adaptive skill gap predictor", "skill gap", "onboarding", "knowledge graph", "esco", "pytorch", "networkx", "graphsage", "node2vec", "transe", "contextual bandit", "linucb", "thompson sampling", "xgboost", "lightgbm", "machine learning", "ml", "strongest", "best", "build", "built", "project", "projects"],
+    content: `Project: Adaptive Skill Gap Predictor
+Description: End-to-end machine learning system and decision-support web platform that models occupational domains as heterogeneous knowledge graphs (ESCO taxonomy + NetworkX) to accelerate post-recruitment onboarding.
+Tech Stack: Python, FastAPI, PyTorch, NetworkX, XGBoost, LightGBM, React, TypeScript, Vite, SQLite.
+Key Highlights: Uses graph embeddings (Node2Vec, TransE, GraphSAGE achieving 0.9802 F1 score) and a contextual bandit recommendation engine (LinUCB / Thompson Sampling) that reduces mean learning hours by 13.4 hrs vs static baseline.`
+  },
+  {
     id: "project-talentgraph-ai",
     category: "project",
     title: "Project: TalentGraph AI",
     sourceFile: "content/projects/talentgraph-ai.md",
-    keywords: ["talentgraph ai", "talent", "graph", "skill matching", "recruitment", "vector", "project", "projects"],
+    keywords: ["talentgraph ai", "talent", "graph", "skill matching", "recruitment", "faiss", "sentence-transformers", "prometheus", "optuna", "ndcg", "vector", "project", "projects"],
     content: `Project: TalentGraph AI
-Description: Skill-based candidate evaluation proof-of-concept analyzing developer project evidence and GitHub contributions.`
+Description: Hybrid semantic and rule-based candidate ranking system for technical recruiting featuring a FastAPI REST API, Prometheus telemetry, and a React recruiter dashboard.
+Tech Stack: Python, FastAPI, sentence-transformers, FAISS, SQLite, React, Vite, Prometheus, Optuna.
+Key Highlights: Combines 384-dimensional sentence-transformer embeddings (sub-20ms FAISS search) with rule-based scoring, integrity checks, and configurable weights, achieving NDCG@10 of 1.0000 on the evaluation set.`
   },
   {
     id: "project-webtrack",
     category: "project",
-    title: "Project: WebTrack",
+    title: "Project: WebTrack — Web Usage Tracker",
     sourceFile: "content/projects/webtrack.md",
-    keywords: ["webtrack", "website", "uptime", "monitor", "status", "ping", "project", "projects"],
-    content: `Project: WebTrack
-Description: Lightweight website uptime and latency monitoring utility providing periodic HTTP health pings and status alerts.`
+    keywords: ["webtrack", "web usage tracker", "chrome extension", "manifest v3", "privacy", "active browsing", "tab cleanup", "playwright", "project", "projects"],
+    content: `Project: WebTrack — Web Usage Tracker
+Description: Local-first Chrome Manifest V3 extension that measures actual active browsing time, clusters related URLs into 20+ website categories, and provides user-controlled O(T+D) decision-weighted tab cleanup recommendations with service-worker suspension resilience and write coalescing.
+Tech Stack: JavaScript, ES Modules, HTML, CSS, Chrome Manifest V3, Chrome APIs, Playwright.`
   }
 ];
 

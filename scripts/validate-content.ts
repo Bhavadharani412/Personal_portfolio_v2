@@ -64,6 +64,8 @@ function validateContent(): void {
     }
 
     // 3. Verify sync between content/projects/*.md, src/data/portfolioData.ts, and worker/knowledge.ts
+    // Note: "digital-twin-portfolio" is this portfolio platform itself, documented in content/ & RAG even when omitted from PROJECTS_DATA cards.
+    const OPTIONAL_UI_IDS = new Set(["digital-twin-portfolio"]);
     const uiProjectIds = new Set(PROJECTS_DATA.map((p) => p.id));
     const knowledgeProjectIds = new Set(
       PORTFOLIO_KNOWLEDGE.filter((k) => k.category === "project").map((k) =>
@@ -72,7 +74,7 @@ function validateContent(): void {
     );
 
     for (const id of markdownIds) {
-      if (!uiProjectIds.has(id)) {
+      if (!uiProjectIds.has(id) && !OPTIONAL_UI_IDS.has(id)) {
         console.error(`❌ Source-of-truth drift: Project "${id}" in content/projects/ is missing from src/data/portfolioData.ts`);
         errors++;
       }
