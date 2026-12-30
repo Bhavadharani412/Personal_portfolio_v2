@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
 import { AboutMe } from "./components/AboutMe";
@@ -10,18 +10,9 @@ import { Skills } from "./components/Skills";
 import { Contact } from "./components/Contact";
 import { Chatbot } from "./components/Chatbot";
 import { Footer } from "./components/Footer";
-import { trackEvent, getAttributionData } from "./utils/analytics";
 
 export default function App() {
   const [isChatOpen, setIsChatOpen] = useState(false);
-
-  useEffect(() => {
-    const attribution = getAttributionData();
-    trackEvent("page_view", {
-      view: "portfolio",
-      source: attribution.source,
-    });
-  }, []);
 
   const handleOpenChat = () => {
     setIsChatOpen(true);

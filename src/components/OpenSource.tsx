@@ -2,7 +2,6 @@ import React from "react";
 import { motion } from "motion/react";
 import { GitPullRequest, Compass, ExternalLink, CheckCircle2, Sparkles } from "lucide-react";
 import { OPEN_SOURCE_DATA } from "../data/portfolioData";
-import { trackEvent } from "../utils/analytics";
 import { DoodleStar, SquiggleUnderline } from "./Doodles";
 
 export const OpenSource: React.FC = () => {
@@ -142,9 +141,6 @@ export const OpenSource: React.FC = () => {
                       href={work.repoUrl}
                       target="_blank"
                       rel="noreferrer"
-                      onClick={() =>
-                        trackEvent("github_click", { open_source: work.name })
-                      }
                       className="w-full inline-flex items-center justify-between px-4 py-2 rounded-full text-xs font-heading font-extrabold bg-[#084463] text-[#FFFCF0] hover:bg-[#FFC64F] hover:text-[#084463] border-2 border-[#084463] transition-colors"
                     >
                       <span>View Merged Pull Requests</span>

@@ -19,7 +19,7 @@
     "id": "q3",
     "category": "technology",
     "question": "What technologies does Bhavadharani use for backend development?",
-    "expected_information": ["Python", "Java", "TypeScript", "Express", "FastAPI", "PostgreSQL", "Cloudflare D1"],
+    "expected_information": ["Python", "Java", "TypeScript", "Express", "FastAPI", "PostgreSQL"],
     "source": "content/skills.md",
     "must_not_contain": ["PHP", "Ruby on Rails"]
   },

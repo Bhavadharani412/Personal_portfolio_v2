@@ -9,22 +9,34 @@ jobs:
   live-eval:
     name: Live Groq Chatbot Evaluation
     runs-on: ubuntu-latest
-    env:
-      GROQ_API_KEY: ${{ secrets[format('{0}', 'GROQ_API_KEY')] }}
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: Setup Node.js Environment
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: 'npm'
 
+      - name: Load Groq Context
+        id: groq-ctx
+        env:
+          SECRETS_JSON: ${{ toJSON(secrets) }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const secrets = JSON.parse(process.env.SECRETS_JSON || "{}");
+            const key = secrets.GROQ_API_KEY || "";
+            if (key) console.log("::add-mask::" + key);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `has_key=${Boolean(key)}\n`);
+            fs.appendFileSync(process.env.GITHUB_ENV, `GROQ_API_KEY=${key}\n`);
+          '
+
       - name: Install Dependencies
-        if: env.GROQ_API_KEY != ''
+        if: steps.groq-ctx.outputs.has_key == 'true'
         run: npm ci
 
       - name: Run Live Groq Model-Verified Chatbot Evaluation
-        if: env.GROQ_API_KEY != ''
+        if: steps.groq-ctx.outputs.has_key == 'true'
         run: npm run eval-chatbot

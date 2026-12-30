@@ -59,7 +59,7 @@ FDE Note: FDE is an aspiring career direction, not a current formal job title. G
     content: `Technical Toolkit:
 - Languages: Java, Python, JavaScript, TypeScript, SQL, Rust (experimental CLI)
 - Web & Backend Frameworks: React, Next.js, Node.js, Express, FastAPI, Tailwind CSS
-- Databases & Storage: PostgreSQL, MongoDB, SQLite, Cloudflare D1
+- Databases & Storage: PostgreSQL, MongoDB, SQLite
 - Core Engineering: REST APIs, WebSockets, CRDTs (Yjs), Git, Docker, Unit/API Testing, CI/CD, Application Security, Rate Limiting
 - AI & Data: Machine Learning basics, LLM APIs (Groq, Gemini), Retrieval Grounding, Structured Data Processing`
   },
@@ -101,10 +101,10 @@ Key Engineering Concepts: Handles concurrent edits, distributed state synchroniz
     category: "project",
     title: "Project: Portfolio with AI Digital Twin (Bhava 2.0)",
     sourceFile: "content/projects/digital-twin-portfolio.md",
-    keywords: ["portfolio", "digital twin", "bhava 2.0", "cloudflare worker", "d1", "groq", "react", "vite", "motion", "analytics", "attribution", "grounding", "build", "built", "project", "projects"],
+    keywords: ["portfolio", "digital twin", "bhava 2.0", "cloudflare worker", "groq", "react", "vite", "motion", "grounding", "build", "built", "project", "projects"],
     content: `Project: Portfolio with Digital Twin (Bhava 2.0)
-Description: Personal portfolio featuring an interactive AI digital twin (Bhava 2.0) powered by Cloudflare Workers, Cloudflare D1, Groq LLM inference, and React.
-Key Features: Grounded portfolio question answering, anonymous session tracking, UTM parameter attribution, non-blocking best-effort event analytics, and strict rate-limiting for LLM protection.`
+Description: Personal portfolio featuring an interactive AI digital twin (Bhava 2.0) powered by Cloudflare Workers, Groq LLM inference, and React.
+Key Features: Grounded portfolio question answering, deterministic in-memory keyword retrieval, fail-closed origin checks, and strict IP rate-limiting for LLM protection.`
   },
   {
     id: "project-ai-notes-generator",

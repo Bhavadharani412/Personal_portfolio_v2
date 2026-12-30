@@ -13,7 +13,6 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { ENGINEER_PROFILE, PROJECTS_DATA } from "../data/portfolioData";
-import { trackEvent } from "../utils/analytics";
 import {
   DoodleCube,
   DoodlePaperclip,
@@ -249,10 +248,18 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork }) => {
                 href={ENGINEER_PROFILE.socials.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => trackEvent("github_click", { location: "hero_package_card" })}
                 className="inline-flex items-center gap-1.5 font-bold text-[#084463] hover:text-[#2CBAC9] transition-colors"
               >
                 <span>Repository</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href={ENGINEER_PROFILE.socials.resume}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ml-4 inline-flex items-center gap-1.5 font-bold text-[#084463] hover:text-[#2CBAC9] transition-colors"
+              >
+                <span>Resume</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>

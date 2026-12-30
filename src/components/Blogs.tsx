@@ -4,7 +4,6 @@ import { ArrowUpRight, Clock, Plus, Minus, NotebookPen } from "lucide-react";
 import { BLOGS_DATA } from "../data/portfolioData";
 import { BlogPost } from "../types";
 import { ArticleModal } from "./ArticleModal";
-import { trackEvent } from "../utils/analytics";
 import { DoodlePencil, SquiggleUnderline } from "./Doodles";
 
 interface BlogCardProps {
@@ -25,10 +24,7 @@ export const BlogCard: React.FC<BlogCardProps> = ({ blog, index, onSelect }) => 
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.4, delay: (index % 3) * 0.07 }}
-      onClick={() => {
-        trackEvent("article_click", { id: blog.id, title: blog.title });
-        onSelect(blog);
-      }}
+      onClick={() => onSelect(blog)}
       className="group relative notebook-paper border-2 border-[#084463] rounded-2xl shadow-[4px_5px_0_#084463] hover:-translate-y-1 hover:shadow-[6px_7px_0_#084463] transition-all cursor-pointer pl-9 pr-6 py-6 flex flex-col justify-between overflow-visible"
     >
       {/* Masking Tape Strip on Alternate Cards */}
@@ -98,10 +94,7 @@ export const BlogCard: React.FC<BlogCardProps> = ({ blog, index, onSelect }) => 
           href={articleUrl}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={(e) => {
-            e.stopPropagation();
-            trackEvent("article_click", { id: blog.id, external: true });
-          }}
+          onClick={(e) => e.stopPropagation()}
           className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#FFC64F] hover:bg-[#ffd472] border-2 border-[#084463] text-xs font-heading font-extrabold text-[#084463] transition-colors"
         >
           <span>{isLinkedIn ? "LinkedIn" : "Read"}</span>

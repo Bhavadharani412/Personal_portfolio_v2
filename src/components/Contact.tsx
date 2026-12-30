@@ -1,18 +1,15 @@
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
 import {
   Mail,
   Copy,
   Check,
   Sparkles,
   FileText,
-  ArrowUpRight,
   Github,
   Globe,
   Code2,
 } from "lucide-react";
 import { ENGINEER_PROFILE } from "../data/portfolioData";
-import { trackEvent } from "../utils/analytics";
 import { DoodleCurvedArrow, DoodleStar, SquiggleUnderline } from "./Doodles";
 
 interface ContactProps {
@@ -21,17 +18,14 @@ interface ContactProps {
 
 export const Contact: React.FC<ContactProps> = ({ onOpenChat }) => {
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const [resumeModalOpen, setResumeModalOpen] = useState(false);
 
   const copyEmail = () => {
     navigator.clipboard.writeText(ENGINEER_PROFILE.email);
     setCopiedEmail(true);
-    trackEvent("contact_click", { action: "copy_email" });
     setTimeout(() => setCopiedEmail(false), 2200);
   };
 
   const handleOpenBhavaChat = () => {
-    trackEvent("chat_started", { source: "contact_postcard" });
     if (onOpenChat) {
       onOpenChat();
     } else {
@@ -108,11 +102,10 @@ export const Contact: React.FC<ContactProps> = ({ onOpenChat }) => {
                   .
                 </p>
 
-                {/* Primary Postcard Pill Actions (GitHub, LinkedIn, Email, Copy, Resume) */}
+                {/* Primary Postcard Pill Actions (Email, GitHub, LinkedIn, Resume, Copy) */}
                 <div className="pt-3 flex flex-wrap items-center gap-2.5">
                   <a
                     href={`mailto:${ENGINEER_PROFILE.email}?subject=Hello%20Bhavadharani`}
-                    onClick={() => trackEvent("contact_click", { channel: "email" })}
                     className="sketch-btn-yellow inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-heading font-extrabold text-xs sm:text-sm"
                   >
                     <Mail className="w-4 h-4" />
@@ -124,7 +117,6 @@ export const Contact: React.FC<ContactProps> = ({ onOpenChat }) => {
                     href={ENGINEER_PROFILE.socials.github}
                     target="_blank"
                     rel="noreferrer"
-                    onClick={() => trackEvent("github_click", { location: "contact_postcard" })}
                     className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#6BB9D4]/45 hover:bg-[#6BB9D4]/75 text-[#084463] border-2 border-[#084463] shadow-[2px_3px_0_#084463] font-heading font-bold text-xs sm:text-sm transition-all"
                   >
                     <Github className="w-4 h-4" />
@@ -136,25 +128,22 @@ export const Contact: React.FC<ContactProps> = ({ onOpenChat }) => {
                     href={ENGINEER_PROFILE.socials.linkedin}
                     target="_blank"
                     rel="noreferrer"
-                    onClick={() => trackEvent("contact_click", { channel: "linkedin" })}
                     className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#6BB9D4]/45 hover:bg-[#6BB9D4]/75 text-[#084463] border-2 border-[#084463] shadow-[2px_3px_0_#084463] font-heading font-bold text-xs sm:text-sm transition-all"
                   >
                     <Globe className="w-4 h-4" />
                     <span>LinkedIn</span>
                   </a>
 
-                  <button
+                  <a
                     id="download-resume-btn"
-                    type="button"
-                    onClick={() => {
-                      trackEvent("resume_click", { location: "contact_postcard" });
-                      setResumeModalOpen(true);
-                    }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#FFFCF0] hover:bg-[#FFC64F]/45 text-[#084463] border-2 border-[#084463] shadow-[2px_3px_0_#084463] font-heading font-bold text-xs sm:text-sm transition-all cursor-pointer"
+                    href={ENGINEER_PROFILE.socials.resume}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#FFFCF0] hover:bg-[#FFC64F]/45 text-[#084463] border-2 border-[#084463] shadow-[2px_3px_0_#084463] font-heading font-bold text-xs sm:text-sm transition-all"
                   >
                     <FileText className="w-4 h-4 text-[#2CBAC9]" />
-                    <span>Resume</span>
-                  </button>
+                    <span>Resume ↗</span>
+                  </a>
 
                   <button
                     id="copy-email-btn"
@@ -215,9 +204,9 @@ export const Contact: React.FC<ContactProps> = ({ onOpenChat }) => {
             </h3>
 
             <p className="text-xs sm:text-sm text-[#084463]/85 leading-relaxed mb-5">
-              Ask <strong>Bhava 2.0</strong> — my grounded AI twin trained strictly on my
-              verified repositories, architecture notes, and internship experience (with
-              clickable source citations!).
+              Ask <strong>Bhava 2.0</strong> — my grounded AI twin running on Cloudflare Workers
+              and trained strictly on my verified repositories, architecture notes, and internship
+              experience.
             </p>
 
             <button
@@ -232,74 +221,6 @@ export const Contact: React.FC<ContactProps> = ({ onOpenChat }) => {
           </div>
         </div>
       </div>
-
-      {/* Resume Summary Modal */}
-      <AnimatePresence>
-        {resumeModalOpen && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#084463]/45 backdrop-blur-xs"
-            onClick={() => setResumeModalOpen(false)}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-lg sketch-card p-6 sm:p-8 bg-[#FFFCF0]"
-            >
-              <div className="flex items-center justify-between border-b-2 border-dashed border-[#084463]/25 pb-3 mb-5">
-                <span className="font-mono-code text-xs text-[#084463] font-bold">
-                  @bhavadharani/cv-summary
-                </span>
-                <button
-                  onClick={() => setResumeModalOpen(false)}
-                  className="px-2.5 py-1 rounded-lg bg-[#FFF6D9] border border-[#084463] text-xs font-mono-code font-bold text-[#084463] cursor-pointer"
-                >
-                  ESC
-                </button>
-              </div>
-
-              <div className="space-y-3 text-xs sm:text-sm text-[#084463]/90 leading-relaxed font-mono-code">
-                <p>
-                  <strong>NAME:</strong> Bhavadharani K
-                </p>
-                <p>
-                  <strong>ROLE:</strong> Software Engineer (Backend Systems, Dev Tools, Practical AI)
-                </p>
-                <p>
-                  <strong>EDUCATION:</strong> B.Tech Information Technology, Nandha Engineering College (Sep 2023 – Present)
-                </p>
-                <p>
-                  <strong>EXPERIENCE & PROGRAMS:</strong> Synergy Marine Group Project Intern (Project Neptune SAP S/4HANA UAT), Infosys Pragati Cohort 3, Aspire Leaders Program, McKinsey Forward
-                </p>
-                <p>
-                  <strong>LEADERSHIP:</strong> Founder & Mentor, DEVS NEC Student Developer Community
-                </p>
-                <p>
-                  <strong>KEY STACK:</strong> Java, Python, TypeScript, Rust, Kotlin, React, FastAPI, Node.js, Yjs CRDTs, PostgreSQL, Cloudflare Workers & D1, Groq API
-                </p>
-              </div>
-
-              <div className="mt-6 pt-4 border-t-2 border-dashed border-[#084463]/25 flex flex-wrap justify-end gap-2.5">
-                <button
-                  onClick={() => setResumeModalOpen(false)}
-                  className="px-4 py-2 text-xs font-heading font-bold text-[#084463] cursor-pointer"
-                >
-                  Close
-                </button>
-                <a
-                  href={`mailto:${ENGINEER_PROFILE.email}?subject=Resume%20Request%20for%20Bhavadharani`}
-                  className="sketch-btn-yellow px-5 py-2 text-xs font-heading font-extrabold rounded-full inline-flex items-center gap-1.5"
-                >
-                  <Mail className="w-3.5 h-3.5" />
-                  <span>Request Full Resume PDF</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
     </section>
   );
 };

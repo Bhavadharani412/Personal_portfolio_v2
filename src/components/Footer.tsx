@@ -93,6 +93,9 @@ export const Footer: React.FC = () => {
             PROFILES & PRIVACY
           </div>
           <div className="flex flex-col gap-2 text-xs font-heading font-bold text-[#084463]">
+            <a href={ENGINEER_PROFILE.socials.resume} target="_blank" rel="noopener noreferrer" className="hover:text-[#2CBAC9]">
+              Resume ↗
+            </a>
             <a href={ENGINEER_PROFILE.socials.github} target="_blank" rel="noreferrer" className="hover:text-[#2CBAC9]">
               GitHub ↗
             </a>
@@ -107,7 +110,7 @@ export const Footer: React.FC = () => {
               className="inline-flex items-center gap-1.5 text-left text-[#084463]/80 hover:text-[#084463] cursor-pointer"
             >
               <ShieldCheck className="w-3.5 h-3.5 text-[#2CBAC9]" />
-              <span>Privacy & Telemetry Note</span>
+              <span>Privacy Note</span>
             </button>
           </div>
         </div>
@@ -134,7 +137,7 @@ export const Footer: React.FC = () => {
         </button>
       </div>
 
-      {/* Privacy & Data Handling Notice Modal */}
+      {/* Privacy Notice Modal */}
       {privacyOpen && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#084463]/45 backdrop-blur-xs"
@@ -146,7 +149,7 @@ export const Footer: React.FC = () => {
           >
             <div className="flex items-center justify-between border-b-2 border-dashed border-[#084463]/25 pb-2.5">
               <span className="font-mono-code text-xs font-bold text-[#084463]">
-                PRIVACY & DATA HANDLING NOTICE
+                PRIVACY NOTICE
               </span>
               <button
                 onClick={() => setPrivacyOpen(false)}
@@ -157,16 +160,11 @@ export const Footer: React.FC = () => {
             </div>
             <div className="space-y-2 text-xs text-[#084463]/90 leading-relaxed">
               <p>
-                <strong className="text-[#084463]">What is collected:</strong> A random, non-persistent{" "}
-                <code className="font-mono-code">sessionStorage</code> session ID (cleared when you close the tab), referral/UTM source tags, and anonymous interaction events (such as project views or link clicks). No cookies or third-party ad trackers are used.
+                <strong className="text-[#084463]">Zero Tracking & Zero Databases:</strong> This portfolio does not use cookies, analytics databases, or third-party trackers.
               </p>
               <p>
-                <strong className="text-[#084463]">AI Chat Processing:</strong> Questions submitted to Bhava 2.0 are sent through a Cloudflare Worker to{" "}
-                <strong className="text-[#084463]">Groq</strong> for LLM inference and logged in Cloudflare D1 to monitor answer quality and latency.
-              </p>
-              <p>
-                <strong className="text-[#084463]">30-Day Retention Purge:</strong> Raw chat question content in D1 is automatically scrubbed and replaced with{" "}
-                <code className="font-mono-code">[purged]</code> after 30 days via a scheduled Worker cron job.
+                <strong className="text-[#084463]">Stateless AI Chat:</strong> Questions asked to Bhava 2.0 are processed statelessly via a Cloudflare Worker and{" "}
+                <strong className="text-[#084463]">Groq</strong> for grounded answers, and are not stored in any database.
               </p>
             </div>
           </div>

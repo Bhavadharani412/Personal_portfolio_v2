@@ -21,24 +21,14 @@ const post = (path, body, headers = {}) =>
 const health = await fetch(`${base}/api/health`);
 if (health.status !== 200) fail(`health ${health.status}`);
 
-const stats = await fetch(`${base}/api/public-stats`);
-if (stats.status !== 200) fail(`public-stats ${stats.status}`);
-
 const noOrigin = await post("/api/chat", { message: "hi" });
 if (noOrigin.status !== 403) fail(`no-origin chat should be 403, got ${noOrigin.status}`);
 
 const tooLong = await post(
   "/api/chat",
-  { message: "x".repeat(501), session_id: "smoke" },
+  { message: "x".repeat(501) },
   { Origin: origin }
 );
 if (tooLong.status !== 400) fail(`long message should be 400, got ${tooLong.status}`);
-
-const badEvent = await post(
-  "/api/events",
-  { session_id: "smoke", event_type: "not_real" },
-  { Origin: origin }
-);
-if (badEvent.status !== 400) fail(`bad event should be 400, got ${badEvent.status}`);
 
 console.log("smoke ok");

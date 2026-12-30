@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from "motion/react";
 import { Github, ExternalLink, BookOpen, Plus, Minus, ArrowUpRight } from "lucide-react";
 import { PROJECTS_DATA } from "../data/portfolioData";
 import { Project } from "../types";
-import { trackEvent } from "../utils/analytics";
 import {
   DoodleCube,
   DoodleCurvedArrow,
@@ -78,7 +77,6 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.4, delay: (index % 3) * 0.06 }}
-      onClick={() => trackEvent("project_view", { title: project.title }, project.id)}
       className="relative sketch-card flex flex-col justify-between overflow-visible hover:-translate-y-1 transition-transform"
     >
       {/* Featured Paperclip & Star on First Package Box */}
@@ -201,10 +199,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
             href={project.links.github}
             target="_blank"
             rel="noreferrer"
-            onClick={(e) => {
-              e.stopPropagation();
-              trackEvent("github_click", { project: project.id }, project.id);
-            }}
+            onClick={(e) => e.stopPropagation()}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-heading font-bold bg-[#084463] text-[#FFFCF0] hover:bg-[#2CBAC9] hover:text-[#084463] border-2 border-[#084463] transition-colors"
           >
             <Github className="w-3.5 h-3.5" />
@@ -216,10 +211,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
             href={project.links.live}
             target={project.links.live.startsWith("#") ? "_self" : "_blank"}
             rel="noreferrer"
-            onClick={(e) => {
-              e.stopPropagation();
-              trackEvent("live_demo_click", { project: project.id }, project.id);
-            }}
+            onClick={(e) => e.stopPropagation()}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-heading font-extrabold bg-[#FFC64F] text-[#084463] hover:bg-[#ffd577] border-2 border-[#084463] transition-colors"
           >
             <ExternalLink className="w-3.5 h-3.5" />
@@ -231,10 +223,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
             href={project.links.blog}
             target="_blank"
             rel="noreferrer"
-            onClick={(e) => {
-              e.stopPropagation();
-              trackEvent("article_click", { project: project.id }, project.id);
-            }}
+            onClick={(e) => e.stopPropagation()}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-heading font-bold bg-[#FFFCF0] text-[#084463] hover:bg-[#6BB9D4]/35 border-2 border-[#084463] transition-colors"
           >
             <BookOpen className="w-3.5 h-3.5" />

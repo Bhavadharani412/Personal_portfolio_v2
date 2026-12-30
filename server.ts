@@ -25,7 +25,6 @@ const workerEnv: Env = {
     process.env.ALLOWED_ORIGINS ||
     `http://localhost:${PORT},http://127.0.0.1:${PORT},http://localhost:5173`,
   RATE_LIMIT_PER_MINUTE: process.env.RATE_LIMIT_PER_MINUTE || "10",
-  DAILY_CHAT_BUDGET: process.env.DAILY_CHAT_BUDGET || "200",
   CHAT_ENABLED: process.env.CHAT_ENABLED || "true",
 };
 

@@ -2,18 +2,18 @@
 
 ## Scope
 
-This security policy covers the Personal Portfolio v2 web application (`bhavadharani.me`) and its Cloudflare Worker edge API (`worker/`).
+This security policy covers the Personal Portfolio v2 web application (`bhavadharani.me`) and its stateless Cloudflare Worker chatbot API (`worker/`).
 
 ## Security Controls in Place
 
-- **Secret Isolation**: `GROQ_API_KEY` and Cloudflare credentials are kept strictly in platform-managed secrets (`.dev.vars` locally, Cloudflare Worker secrets and GitHub Environment secrets in production).
-- **Fail-Closed Origin Enforcement**: All `POST` API endpoints (`/api/chat`, `/api/events`) validate the request `Origin` against an explicit `ALLOWED_ORIGINS` list and return `403 Forbidden` when missing or disallowed.
-- **Payload & Input Bounding**: Request bodies are capped at 4 KB (`readJson`), chat messages at 500 characters, and event metadata at 2 KB.
-- **Multi-Layer Abuse & Quota Protection**:
-  - Per-IP sliding-window burst limiter keyed on `CF-Connecting-IP` (`worker/rateLimiter.ts`).
-  - Atomic daily usage counter in Cloudflare D1 (`daily_usage` table) with a configurable `DAILY_CHAT_BUDGET` and instant `CHAT_ENABLED` kill switch.
+- **Secret Isolation**: `GROQ_API_KEY` and Cloudflare deployment credentials are kept strictly in platform-managed secrets (`.dev.vars` or `.env` locally, Cloudflare Worker secrets and GitHub Actions secrets in production).
+- **Fail-Closed Origin Enforcement**: `POST /api/chat` validates the request `Origin` against an explicit `ALLOWED_ORIGINS` list and returns `403 Forbidden` when missing or disallowed.
+- **Payload & Input Bounding**: Request bodies are capped at 4 KB (`readJson`) and chat messages are capped at 500 characters.
+- **Abuse & Quota Protection**:
+  - Per-IP sliding-window rate limiter keyed on `CF-Connecting-IP` (`worker/rateLimiter.ts`).
+  - Instant `CHAT_ENABLED` kill switch (`"true"` / `"false"`) to pause LLM calls without taking down the portfolio.
 - **Safe Output Rendering**: Assistant replies are sanitized, checked for ungrounded claims, and rendered as React text elements without `dangerouslySetInnerHTML`.
-- **Privacy & Retention**: Session attribution uses ephemeral `sessionStorage` IDs; raw chat messages in D1 are automatically scrubbed to `[purged]` after 30 days via a daily scheduled cron trigger.
+- **Zero Visitor Data Storage**: The portfolio operates statelessly without cookies, analytics databases, or persisted visitor chat logs.
 
 ## Reporting a Vulnerability
 

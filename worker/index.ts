@@ -1,8 +1,7 @@
-import { Env, ChatRequest, EventRequest, OperationalLog } from "./types";
+import { Env, ChatRequest, OperationalLog } from "./types";
 import { checkRateLimit } from "./rateLimiter";
 import { retrieveRelevantKnowledge } from "./knowledge";
 import { callGroqLLM, FALLBACK_MESSAGES } from "./groq";
-import { validateEventPayload, recordEventInD1, recordChatMessageInD1 } from "./analytics";
 
 function parseAllowed(env: Env): string[] {
   return (env.ALLOWED_ORIGINS || "")
@@ -15,7 +14,7 @@ function getCorsHeaders(env: Env, request: Request): Record<string, string> {
   const origin = request.headers.get("Origin");
   const headers: Record<string, string> = {
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, X-Request-ID, X-Session-ID",
+    "Access-Control-Allow-Headers": "Content-Type, X-Request-ID",
     "Content-Type": "application/json; charset=utf-8",
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "strict-origin-when-cross-origin",
@@ -46,11 +45,7 @@ async function readJson<T>(request: Request, maxBytes = 4096): Promise<T> {
 }
 
 export default {
-  async fetch(
-    request: Request,
-    env: Env,
-    ctx?: { waitUntil: (promise: Promise<unknown>) => void }
-  ): Promise<Response> {
+  async fetch(request: Request, env: Env): Promise<Response> {
     const startTime = Date.now();
     const requestId = `req_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
     const url = new URL(request.url);
@@ -93,87 +88,13 @@ export default {
           {
             status: "ok",
             engineer: "Bhavadharani",
-            system: "Portfolio Worker API",
+            system: "Portfolio Chatbot Worker API",
             build: env.BUILD_SHA ?? "dev",
             request_id: requestId,
           },
           200,
           corsHeaders
         );
-      }
-
-      // Route: GET /api/public-stats
-      if (request.method === "GET" && url.pathname === "/api/public-stats") {
-        let answered = 0;
-        let avgLatencyMs = 0;
-
-        if (env.DB) {
-          try {
-            const row = await env.DB.prepare(
-              `SELECT COUNT(*) AS answered, AVG(latency_ms) AS avg_ms FROM chat_messages WHERE role = 'assistant' AND created_at >= datetime('now','-30 days')`
-            ).first<{ answered: number; avg_ms: number | null }>();
-            answered = row?.answered ?? 0;
-            avgLatencyMs = Math.round(row?.avg_ms ?? 0);
-          } catch (err) {
-            console.error("D1 public-stats query failed:", err);
-          }
-        }
-
-        logOperation(200);
-        return new Response(
-          JSON.stringify({
-            window_days: 30,
-            answered,
-            avg_latency_ms: avgLatencyMs,
-            build: env.BUILD_SHA ?? "dev",
-          }),
-          {
-            status: 200,
-            headers: {
-              ...corsHeaders,
-              "Cache-Control": "public, max-age=300",
-            },
-          }
-        );
-      }
-
-      // Route: POST /api/events
-      if (request.method === "POST" && url.pathname === "/api/events") {
-        let body: EventRequest;
-        try {
-          body = await readJson<EventRequest>(request);
-        } catch (err: any) {
-          status = 400;
-          errorType = err?.message === "payload_too_large" ? "payload_too_large" : "invalid_json";
-          logOperation(status, errorType);
-          return createJsonResponse(
-            {
-              error: errorType === "payload_too_large" ? "Request body exceeds maximum allowed size." : "Invalid JSON body",
-              request_id: requestId,
-            },
-            400,
-            corsHeaders
-          );
-        }
-
-        const validation = validateEventPayload(body);
-        if (!validation.isValid) {
-          status = 400;
-          errorType = "validation_error";
-          logOperation(status, errorType);
-          return createJsonResponse({ error: validation.error, request_id: requestId }, 400, corsHeaders);
-        }
-
-        // Non-blocking database execution
-        const dbPromise = recordEventInD1(env.DB, body);
-        if (ctx?.waitUntil) {
-          ctx.waitUntil(dbPromise);
-        } else {
-          await dbPromise;
-        }
-
-        logOperation(200);
-        return createJsonResponse({ status: "ok", request_id: requestId }, 200, corsHeaders);
       }
 
       // Route: POST /api/chat
@@ -218,10 +139,21 @@ export default {
           );
         }
 
-        const sessionId = body.session_id || request.headers.get("CF-Connecting-IP") || "anonymous_session";
         const chatSessionId = body.chat_session_id || `cs_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
 
-        // Rate limit by client IP, not client-supplied session_id
+        // Instant kill switch
+        if (env.CHAT_ENABLED === "false") {
+          status = 429;
+          errorType = "chat_disabled";
+          logOperation(status, errorType);
+          return createJsonResponse(
+            { reply: FALLBACK_MESSAGES.rateLimited, request_id: requestId },
+            429,
+            corsHeaders
+          );
+        }
+
+        // Sliding-window rate limit by client IP
         const rateLimitConfig = parseInt(env.RATE_LIMIT_PER_MINUTE || "10", 10);
         const clientKey = request.headers.get("CF-Connecting-IP") || "unknown";
         const rateCheck = checkRateLimit(clientKey, rateLimitConfig, 60000);
@@ -241,30 +173,6 @@ export default {
           );
         }
 
-        // Daily budget & CHAT_ENABLED kill switch
-        const dailyBudget = Number(env.DAILY_CHAT_BUDGET || "200");
-        let dailyCalls = 0;
-        if (env.DB) {
-          const today = new Date().toISOString().slice(0, 10);
-          const usage = await env.DB.prepare(
-            "INSERT INTO daily_usage (day, chat_calls) VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET chat_calls = chat_calls + 1 RETURNING chat_calls"
-          )
-            .bind(today)
-            .first<{ chat_calls: number }>();
-          dailyCalls = usage?.chat_calls ?? 0;
-        }
-
-        if (env.CHAT_ENABLED === "false" || dailyCalls > dailyBudget) {
-          status = 429;
-          errorType = "daily_budget_exceeded";
-          logOperation(status, errorType);
-          return createJsonResponse(
-            { reply: FALLBACK_MESSAGES.rateLimited, request_id: requestId },
-            429,
-            corsHeaders
-          );
-        }
-
         // Retrieve structured knowledge evidence
         const retrievalResult = retrieveRelevantKnowledge(message);
         const evidence = retrievalResult?.evidence || null;
@@ -272,29 +180,12 @@ export default {
         // Call Groq safely
         const groqResult = await callGroqLLM(env.GROQ_API_KEY, message, evidence, env.GROQ_MODEL);
 
-        // Record user query and response in D1 non-blockingly
-        const recordUserMsg = recordChatMessageInD1(env.DB, sessionId, chatSessionId, "user", message, 0, "success");
-        const recordBotMsg = recordChatMessageInD1(
-          env.DB,
-          sessionId,
-          chatSessionId,
-          "assistant",
-          groqResult.reply,
-          groqResult.latency_ms,
-          groqResult.status
-        );
-
-        if (ctx?.waitUntil) {
-          ctx.waitUntil(Promise.all([recordUserMsg, recordBotMsg]));
-        }
-
         logOperation(200);
         return createJsonResponse(
           {
             reply: groqResult.reply,
             chat_session_id: chatSessionId,
             request_id: requestId,
-            sources: retrievalResult?.sources || [],
           },
           200,
           corsHeaders
@@ -316,22 +207,6 @@ export default {
         500,
         corsHeaders
       );
-    }
-  },
-
-  async scheduled(
-    _event: unknown,
-    env: Env,
-    ctx?: { waitUntil: (promise: Promise<unknown>) => void }
-  ): Promise<void> {
-    if (!env.DB) return;
-    const purgePromise = env.DB.prepare(
-      `UPDATE chat_messages SET content = '[purged]' WHERE created_at < datetime('now','-30 days') AND content != '[purged]'`
-    ).run();
-    if (ctx?.waitUntil) {
-      ctx.waitUntil(purgePromise);
-    } else {
-      await purgePromise;
     }
   },
 };

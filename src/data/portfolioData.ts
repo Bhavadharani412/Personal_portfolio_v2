@@ -13,6 +13,7 @@ export const ENGINEER_PROFILE = {
     leetcode: "https://leetcode.com/u/K_BHAVADHARANI/",
     hashnode: "https://hashnode.com/@Bhavadharani412",
     website: "https://bhavadharani.me/",
+    resume: "https://docs.google.com/document/d/17u_csX-cTN70aA5Aik19WEQMervqLPRdLVWG2ymZD54/edit?usp=sharing",
     email: "mailto:bhavadharanik412@gmail.com",
   },
 };
