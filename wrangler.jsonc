@@ -11,7 +11,8 @@
   "vars": {
     "ALLOWED_ORIGINS": "https://bhavadharani.me,https://www.bhavadharani.me, https://bhavadharani412.vercel.app/",
     "GROQ_MODEL": "openai/gpt-oss-20b",
-    "CHAT_ENABLED": "true"
+    "CHAT_ENABLED": "true",
+    "RATE_LIMIT_PER_MINUTE": "10",
   },
   "env": {
     "staging": {
