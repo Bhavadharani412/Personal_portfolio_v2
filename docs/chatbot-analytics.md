@@ -19,26 +19,36 @@ The source of truth is repository Markdown (`content/`), synchronized with `work
 
 ## 3. Chat Request Flow
 
-```text
-Visitor
-   |
-   v
-Chat UI (src/components/Chatbot.tsx)
-   |
-   | POST /api/chat
-   v
-Cloudflare Worker (worker/index.ts)
-   |
-   +--> validate Origin, 4 KB body cap & 500-char message limit
-   |
-   +--> check CHAT_ENABLED & sliding-window IP rate limit
-   |
-   +--> retrieve top matching portfolio chunks (worker/knowledge.ts)
-   |
-   +--> call Groq LLM + sanitize & verify claims (worker/groq.ts)
-   |
-   v
-Clean Conversational Reply (no citations displayed in UI)
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Visitor
+    participant UI as Chat UI - Chatbot.tsx
+    participant Worker as Cloudflare Worker - worker/index.ts
+    participant Limiter as Rate Limiter - worker/rateLimiter.ts
+    participant KB as Knowledge Retriever - worker/knowledge.ts
+    participant Groq as Groq Client and Verifier - worker/groq.ts
+
+    Visitor->>UI: Enter question in Bhava 2.0
+    UI->>Worker: POST /api/chat with message and chat_session_id
+    Worker->>Worker: Validate Origin allow-list, 4 KB body cap, and 500-char limit
+    Worker->>Limiter: Check CHAT_ENABLED and sliding-window IP quota
+
+    alt Disallowed Origin, rate-limited, or prompt injection
+        Worker-->>UI: Structured HTTP 403 / 429 or safe refusal reply
+    else Valid portfolio question
+        Worker->>KB: retrieveRelevantKnowledge
+        KB-->>Worker: Top matching portfolio chunks in under 1 ms
+        alt Zero matching chunks
+            Worker-->>UI: Polite fallback reply without LLM call
+        else Grounded chunks found
+            Worker->>Groq: Generate reply with first-person system prompt + evidence
+            Groq->>Groq: Strip meta-phrases and verify grounded claims
+            Groq-->>Worker: Verified conversational reply
+            Worker-->>UI: 200 OK clean conversational reply
+        end
+    end
+    UI-->>Visitor: Display formatted message bubble without UI citations
 ```
 
 ---

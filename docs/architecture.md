@@ -14,33 +14,40 @@ Primary responsibilities:
 
 ## 2. Architecture at a Glance
 
-```text
-Visitor
-   |
-   | HTTPS
-   v
-Vercel (React 19 + Vite SPA)
-   |-- Portfolio UI (@bhavadharani/portfolio)
-   |-- Projects, Journey, Blogs, Open Source, Skills, Contact & Resume Link
-   `-- Chat UI (Bhava 2.0)
-          |
-          | HTTPS API (VITE_API_BASE -> POST /api/chat)
-          v
-Cloudflare Worker (worker/index.ts)
-   |-- fail-closed Origin validation & 4 KB body cap
-   |-- IP rate limiting (CF-Connecting-IP)
-   |-- CHAT_ENABLED instant kill switch
-   |-- deterministic in-memory knowledge retrieval
-   |-- grounded prompt orchestration & claim verification
-   `-- structured operational request logs
-          |
-          v
-        Groq
-    LLM inference
+```mermaid
+flowchart TD
+    Visitor(["Visitor Browser"])
 
-Repository Markdown (content/*.md)
-   |---> Website content (verified via validate-content CI sync)
-   `---> Chatbot knowledge (worker/knowledge.ts)
+    subgraph Vercel["Vercel Static Hosting (bhavadharani.me)"]
+        SPA["React 19 + Vite 6 SPA (@bhavadharani/portfolio)"]
+        Sections["Portfolio Chapters: About, Journey, Projects, Blogs, Open Source, Skills, Contact & Resume"]
+        ChatUI["Bhava 2.0 Chat UI (src/components/Chatbot.tsx)"]
+        SPA --> Sections
+        SPA --> ChatUI
+    end
+
+    subgraph Worker["Cloudflare Worker Stateless Edge API (worker/index.ts)"]
+        OriginGuard["Fail-Closed Origin Check & 4 KB Body Cap"]
+        RateGuard["CF-Connecting-IP Sliding-Window Limiter & CHAT_ENABLED Kill Switch"]
+        Retriever["Deterministic In-Memory Knowledge Retriever (<1 ms)"]
+        Orchestrator["Grounded Prompt Builder + Claim Verifier & Sanitizer"]
+        Logs["Structured Operational Request Logs"]
+        OriginGuard --> RateGuard --> Retriever --> Orchestrator --> Logs
+    end
+
+    Groq["Groq Cloud LLM Inference (openai/gpt-oss-20b)"]
+
+    subgraph RepoTruth["Repository Source of Truth"]
+        ContentMD["content/*.md"]
+        Validator["CI Sync Check (scripts/validate-content.ts)"]
+        ContentMD --> Validator
+    end
+
+    Visitor -->|"HTTPS"| SPA
+    ChatUI -->|"HTTPS POST /api/chat (VITE_API_BASE)"| OriginGuard
+    Orchestrator -->|"Bounded HTTPS Call (12s timeout)"| Groq
+    Validator -.->|"Synchronized Portfolio Data"| Sections
+    Validator -.->|"Synchronized Knowledge Chunks"| Retriever
 ```
 
 ---

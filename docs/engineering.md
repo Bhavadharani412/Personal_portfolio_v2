@@ -88,6 +88,17 @@ Lightweight health check returning `{ status: "ok", engineer: "Bhavadharani", sy
 
 `npm run validate-content` (`scripts/validate-content.ts`) verifies that every project in `content/projects/*.md`, `src/data/portfolioData.ts`, and `worker/knowledge.ts` stays in sync so UI cards and chatbot knowledge never drift apart.
 
+```mermaid
+flowchart LR
+    MD["content/projects/*.md"] --> Sync["scripts/validate-content.ts"]
+    UI["src/data/portfolioData.ts"] --> Sync
+    KB["worker/knowledge.ts"] --> Sync
+    EvalSet["chatbot/evaluation/questions.json"] --> Eval["scripts/eval-chatbot.ts"]
+    KB --> Eval
+    Sync --> Gate{"CI Verification Gate"}
+    Eval --> Gate
+```
+
 ---
 
 ## 5. Observability

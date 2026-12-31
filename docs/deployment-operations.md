@@ -2,16 +2,32 @@
 
 ## 1. Deployment Goal
 
-Deploy and operate the portfolio at **$0/month** across Vercel (static React + Vite frontend) and Cloudflare Workers (stateless Bhava 2.0 chatbot API powered by Groq).
+Deploy and operate the portfolio at **\$0/month** across Vercel (static React + Vite frontend) and Cloudflare Workers (stateless Bhava 2.0 chatbot API powered by Groq).
 
-```text
-GitHub
-   |
-   +--> GitHub Actions (lint, tests, content sync, chatbot eval, Worker deploy & smoke test)
-   |
-   +--> Vercel (React 19 + Vite SPA)
-   |
-   `--> Cloudflare Workers (Stateless Chatbot API -> Groq)
+```mermaid
+flowchart LR
+    Repo["GitHub Repository"]
+
+    subgraph Actions["GitHub Actions CI/CD"]
+        Checks["Lint + Unit Tests + Content Sync + Offline Chatbot Eval"]
+        DeployWorker["Wrangler Deploy + Smoke Check"]
+        Nightly["Nightly Live Groq Eval"]
+        Checks --> DeployWorker
+    end
+
+    subgraph Hosting["Zero-Cost Production Topology ($0/mo)"]
+        Vercel["Vercel CDN: React 19 + Vite SPA (bhavadharani.me)"]
+        CFWorker["Cloudflare Workers: Stateless Chatbot API (api.bhavadharani.me)"]
+        Groq["Groq Cloud API (openai/gpt-oss-20b)"]
+    end
+
+    Repo -->|"Push / PR"| Checks
+    Repo -->|"Scheduled Cron"| Nightly
+    Repo -->|"Git Integration"| Vercel
+    DeployWorker -->|"npx wrangler deploy"| CFWorker
+    Vercel -->|"POST /api/chat"| CFWorker
+    CFWorker -->|"Grounded Prompt"| Groq
+    Nightly -.->|"Live Quality Benchmark"| Groq
 ```
 
 ---
