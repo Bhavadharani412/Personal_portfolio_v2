@@ -87,7 +87,7 @@ export const JOURNEY_DATA: JourneyMilestone[] = [
     rawDate: "2026-09",
     title: "Building & Exploring",
     organization: "Independent & Collaborative Projects",
-    description: "Building and exploring practical software systems across backend engineering, developer tooling, AI-assisted applications, and open source.",
+    description: "Exploring ideas and developing practical solutions across backend engineering, developer tools, AI-powered applications, and open source.",
     tag: "NOW",
     isCurrent: true,
     keyTakeaway: "Backend systems, developer productivity, practical AI, distributed systems, and engineering fundamentals.",

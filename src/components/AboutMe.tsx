@@ -93,68 +93,46 @@ export const AboutMe: React.FC = () => {
           {/* Two-Column Readable Narrative inside README */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-10 text-[15px] sm:text-base text-[#084463]/90 leading-relaxed">
             <div className="space-y-4">
-              <p className="text-base sm:text-[17px] font-medium text-[#084463]">
-                Hi! I’m <strong className="font-bold">Bhavadharani</strong>, a final-year{" "}
-                <span className="bg-[#FFC64F]/55 px-1.5 py-0.5 rounded-md font-semibold">
-                  B.Tech Information Technology
-                </span>{" "}
-                student at <strong>Nandha Engineering College</strong>. I’ve always been someone
-                who gets curious about things. Sometimes it’s a technical concept, sometimes it’s
-                an everyday inconvenience, and sometimes it’s just an idea that makes me wonder,{" "}
-                <em className="font-semibold text-[#084463]">
-                  what if we approached this differently?
-                </em>
+              <p className="text-base sm:text-[17px] text-[#084463]">
+                <strong className="font-bold">
+                  Hi! I’m Bhavadharani, a final-year{" "}
+                  <span className="bg-[#FFC64F]/55 px-1.5 py-0.5 rounded-md">
+                    B.Tech Information Technology
+                  </span>{" "}
+                  student at Nandha Engineering College.
+                </strong>{" "}
+                I’m naturally curious about technology, everyday problems, and the possibilities
+                behind a simple <em className="font-semibold text-[#084463]">“what if?”</em>
               </p>
 
               <p>
-                I believe building a product starts long before writing the first line of code. It
-                starts with noticing problems, asking questions, understanding people, and
-                imagining what a better experience could look like. I naturally find myself
-                thinking about the <strong className="font-semibold text-[#084463]">why</strong>{" "}
-                behind an idea, who it is for, and whether it genuinely solves something. That
-                product-first way of thinking is something I bring into everything I build.
+                I believe building great products starts with understanding problems, asking the
+                right questions, and thinking about the people who will use them. This
+                product-first mindset shapes how I approach everything I build.
               </p>
 
               <p>
-                My interests span backend engineering, AI-powered applications, developer tools,
-                and systems that make collaboration and everyday workflows better. I enjoy
-                exploring different technologies, understanding how things connect, and figuring
-                out how to turn an idea into something practical. Whether it’s experimenting with
-                distributed systems, building with AI, or working on an entirely different kind of
-                project, I love the process of going from a rough thought to a working product.
+                I’m interested in backend engineering, AI-powered applications, developer tools,
+                and systems that make everyday workflows better. I love exploring technologies,
+                experimenting with ideas, and turning them into practical solutions.
               </p>
             </div>
 
-            <div className="space-y-4 flex flex-col justify-between">
-              <div className="space-y-4">
-                <p>
-                  Outside the technical side of things, storytelling has always been something I
-                  enjoy. I love public speaking, writing technical articles in{" "}
-                  <strong className="font-semibold text-[#084463]">Tamil and English</strong>, and
-                  sharing ideas in ways that make people curious. Being part of{" "}
-                  <span className="underline decoration-[#2CBAC9] decoration-2 underline-offset-4 font-semibold">
-                    DEVS NEC
-                  </span>{" "}
-                  has also given me a space to connect with fellow developers, exchange
-                  perspectives, and contribute to a community of students who enjoy building things
-                  together.
-                </p>
+            <div className="space-y-4">
+              <p>
+                Beyond coding, I enjoy public speaking, storytelling, and writing technical
+                articles in <strong className="font-semibold text-[#084463]">Tamil and English</strong>
+                . Being part of{" "}
+                <strong className="underline decoration-[#2CBAC9] decoration-2 underline-offset-4 font-semibold text-[#084463]">
+                  DEVS NEC
+                </strong>{" "}
+                also lets me connect with fellow developers and share ideas.
+              </p>
 
-                <p>
-                  I don’t want to limit myself to one technology, one domain, or one way of solving
-                  problems. There are too many interesting things to explore. For now, I’m
-                  learning, experimenting, building, and collecting stories along the way. And I
-                  hope the things I create have stories worth telling too.
-                </p>
-              </div>
-
-              {/* Creative Closing Quote Box */}
-              <div className="p-4 rounded-2xl bg-[#6BB9D4]/22 border-2 border-[#084463] shadow-[2px_3px_0_#084463]">
-                <p className="font-hand text-xl sm:text-2xl font-bold text-[#084463] leading-snug">
-                  “There will always be another concept to explore, another problem to solve, or
-                  another idea worth pursuing.”
-                </p>
-              </div>
+              <p>
+                I’m here to keep learning, experimenting, and building without limiting myself to
+                one domain or technology. There’s always another idea worth exploring!
+              </p>
             </div>
           </div>
 

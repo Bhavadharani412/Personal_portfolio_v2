@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./public/femalecodertocat.png" alt="Bhavadharani Portfolio Mascot" width="96" />
+<img src="./public/bhavadharani.png" alt="Bhavadharani Portfolio Mascot" width="96" />
 
 # `@bhavadharani/portfolio`
 ### *A little world of code & creativity*
@@ -22,18 +22,20 @@
 
 ## Hi, I'm Bhavadharani!
 
-I'm a final-year **B.Tech Information Technology** student who gets curious about how software works under the hood and why products matter to the people using them.
+**Hi! I’m Bhavadharani, a final-year B.Tech Information Technology student at Nandha Engineering College.** I’m naturally curious about technology, everyday problems, and the possibilities behind a simple *“what if?”*
 
-I believe building a product starts long before writing the first line of code — it starts with noticing everyday friction, asking questions, understanding users, and designing clear systems around real constraints. My interests span **backend engineering**, **AI-powered applications**, **distributed & local-first systems**, and **developer tooling**.
+I believe building great products starts with understanding problems, asking the right questions, and thinking about the people who will use them. This product-first mindset shapes how I approach everything I build.
 
-Outside code, I enjoy public speaking, writing technical articles in **Tamil and English**, and building student developer culture through **DEVS NEC**.
+I’m interested in backend engineering, AI-powered applications, developer tools, and systems that make everyday workflows better. I love exploring technologies, experimenting with ideas, and turning them into practical solutions.
+
+Beyond coding, I enjoy public speaking, storytelling, and writing technical articles in **Tamil and English**. Being part of **DEVS NEC** also lets me connect with fellow developers and share ideas.
+
+I'm here to keep learning, experimenting, and building without limiting myself to one domain or technology. There's always another idea worth exploring!
 
 ### My Little Principles
 - **Think beyond the code** — Understand the problem, the people, and the purpose before building the solution.
 - **Make things meaningful** — Technology is exciting, but creating something genuinely useful is even better.
 - **Stay curious, always** — Explore unfamiliar ideas, embrace experiments, and never stop learning.
-
-> *"There will always be another concept to explore, another problem to solve, or another idea worth pursuing."*
 
 ---
 
@@ -200,7 +202,7 @@ flowchart LR
 ```text
 personal-portfolio-v2/
 ├── content/                     # Canonical Markdown portfolio knowledge (profile, projects, skills, writing)
-├── public/                      # Static assets (femalecodertocat.png favicon, robots.txt)
+├── public/                      # Static assets (bhavadharani.png favicon, robots.txt)
 ├── src/
 │   ├── components/              # Sketchbook-meets-npm React chapters, SVG doodles & Bhava 2.0 chat UI
 │   ├── data/portfolioData.ts    # Structured UI data synchronized with content/*.md

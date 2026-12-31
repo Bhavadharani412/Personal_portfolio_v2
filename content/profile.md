@@ -14,18 +14,20 @@
 
 "The story behind the things I build."
 
-Hi! I'm Bhavadharani, a final-year B.Tech Information Technology student at Nandha Engineering College. I've always been someone who gets curious about things — whether it's a technical concept, an everyday inconvenience, or an idea that makes me wonder: what if we approached this differently?
+**Hi! I’m Bhavadharani, a final-year B.Tech Information Technology student at Nandha Engineering College.** I’m naturally curious about technology, everyday problems, and the possibilities behind a simple *“what if?”*
 
-I believe building a product starts long before writing the first line of code. It starts with noticing problems, asking questions, understanding people, and imagining what a better experience could look like. That product-first way of thinking is something I bring into everything I build.
+I believe building great products starts with understanding problems, asking the right questions, and thinking about the people who will use them. This product-first mindset shapes how I approach everything I build.
 
-Outside code, storytelling has always been something I enjoy — public speaking, writing technical articles in Tamil and English, and building alongside fellow developers in DEVS NEC.
+I’m interested in backend engineering, AI-powered applications, developer tools, and systems that make everyday workflows better. I love exploring technologies, experimenting with ideas, and turning them into practical solutions.
+
+Beyond coding, I enjoy public speaking, storytelling, and writing technical articles in **Tamil and English**. Being part of **DEVS NEC** also lets me connect with fellow developers and share ideas.
+
+I'm here to keep learning, experimenting, and building without limiting myself to one domain or technology. There's always another idea worth exploring!
 
 ### My Little Principles
 - **Think beyond the code**: Understand the problem, the people, and the purpose before building the solution.
 - **Make things meaningful**: Technology is exciting, but creating something genuinely useful is even better.
 - **Stay curious, always**: Explore unfamiliar ideas, embrace experiments, and never stop learning.
-
-"There will always be another concept to explore, another problem to solve, or another idea worth pursuing."
 
 My approach has often been:
 

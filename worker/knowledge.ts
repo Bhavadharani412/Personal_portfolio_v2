@@ -35,7 +35,7 @@ FDE Note: FDE is an aspiring career direction, not a current formal job title. G
 - SEP 2025: Synergy Marine Group as Project Intern, gaining enterprise system & workflow exposure.
 - DEC 2025: Open Source contributions started across collaborative engineering repositories.
 - APR 2026: McKinsey Forward Program participant, honing structured problem-solving, AI integration, and adaptability.
-- NOW: Building scalable, AI-assisted developer systems and exploring robust architectures.`
+- NOW: Exploring ideas and developing practical solutions across backend engineering, developer tools, AI-powered applications, and open source.`
   },
   {
     id: "experience-work",
